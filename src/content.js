@@ -1,0 +1,92 @@
+// Everything the site says lives here. Edit this file, not the components.
+// Any text starting with "TODO" is highlighted on the page so it can't be missed.
+
+export const me = {
+  name: 'Belinda Guan',
+  github: 'https://github.com/BelGuan',
+  linkedin: 'https://linkedin.com/in/belinda-song-guan',
+  email: 'guanbelinda1115@gmail.com',
+  resume: '/resume.pdf',
+}
+
+// To use your own drawing: put it in public/, then change this path.
+export const wallpaper = '/wallpaper.svg'
+
+export const about = [
+  "Hi, I'm Belinda. I study Information Technology at McGill, with a minor in Computer Science, and I draw.",
+  'Lately I build things for people whom software tends to forget: a way for patients who can only move their eyes to run their own room, and a fix to the screen reader NVDA.',
+  "Outside of code, I plan events at McGill Ventures and lead growth at Bright Labz, which teaches kids robotics.",
+  'I speak English, French and Mandarin, and a little Spanish.',
+  'TODO: one or two personal lines. What do you draw, and why?',
+]
+
+export const education = {
+  school: 'McGill University',
+  degree: 'BCom, Information Technology',
+  minor: 'Computer Science',
+  when: '2026 - 2029',
+}
+
+export const roles = [
+  {
+    title: 'Co-Director of Events & Analyst',
+    company: 'McGill Ventures',
+    when: 'Aug 2026 - now',
+    did: 'Led a team of six planning 10+ venture events for 150+ attendees',
+  },
+  {
+    title: 'Head of Growth',
+    company: 'Bright Labz',
+    when: 'Sep 2026 - now',
+    did: 'Grow a robotics education venture that reaches 250+ children',
+  },
+  {
+    title: 'Secretary General',
+    company: 'Marianopolis Model UN',
+    when: 'Sep 2024 - Jun 2026',
+    did: 'Ran a 300+ delegate conference with 15 executives and 50 staffers',
+  },
+]
+
+// image: put a file in public/ and write its path, e.g. '/minimeyes.png'
+export const projects = [
+  {
+    file: 'minimeyes',
+    title: 'MinimEyes',
+    when: 'McGill CodeJam 16',
+    image: null,
+    text: "Lets patients who can only move their eyes control their room and talk to nurses, using an ordinary webcam. I led integration for our team of three; a Claude agent learns each patient's routines and asks first.",
+    tools: 'Python, FastAPI, MediaPipe, OpenCV, Claude API',
+    links: [{ label: 'Code on GitHub', url: 'https://github.com/leahe05/MinimEyes' }],
+  },
+  {
+    file: 'nvda',
+    title: 'NVDA screen reader',
+    when: 'Open source, merged Dec 2026',
+    image: null,
+    text: 'NVDA reads the screen aloud for blind and low-vision Windows users, but it stayed silent on one Unicode symbol. I agreed the fix with a core maintainer, tested it and got it merged within a day.',
+    tools: 'Python, open source',
+    links: [{ label: 'Merged pull request', url: 'https://github.com/nvaccess/nvda/pull/21319' }],
+  },
+  {
+    file: 'events_associate',
+    title: 'Events Associate',
+    when: 'Built for McGill Ventures',
+    image: null,
+    text: 'An AI associate that answers questions and drafts emails across Gmail, Slack and Calendar. It can draft but never send: a person has to approve.',
+    tools: 'Python, Claude Code, MCP',
+    links: [{ label: 'Code on GitHub', url: 'https://github.com/BelGuan/events-associate-takehome' }],
+  },
+  {
+    file: 'oss_scout',
+    title: 'oss-scout',
+    when: 'Personal tool',
+    image: null,
+    text: 'An agent that looks for open-source issues that fit my skills and drafts a comment to claim them. Nothing gets posted without my yes.',
+    tools: 'Claude Code skills and subagents',
+    links: [],
+  },
+]
+
+// Add drawings like: { src: '/drawings/fox.jpg', title: 'Fox', year: 2025 }
+export const sketches = []
