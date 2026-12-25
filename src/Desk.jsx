@@ -3,6 +3,7 @@ import Cutout from './Cutout.jsx'
 import { computerScreen, me, wallpaper } from './content.js'
 import { drawDithered } from './dither.js'
 import { folders } from './folders.jsx'
+import { Bits, useRoom, Wall } from './Room.jsx'
 
 const ZOOM_MS = 750
 
@@ -24,6 +25,7 @@ function TinyScreen() {
 
 export default function Desk({ onEnter }) {
   const [zoom, setZoom] = useState(null)
+  const room = useRoom()
   const deskRef = useRef(null)
   const computerRef = useRef(null)
 
@@ -40,7 +42,8 @@ export default function Desk({ onEnter }) {
   }
 
   return (
-    <div className={`desk ${zoom ? 'zooming' : ''}`} ref={deskRef} style={zoom ?? undefined}>
+    <div className={`desk ${zoom ? 'zooming' : ''} ${room.night ? 'night' : ''}`} ref={deskRef} style={{ ...room.style, ...zoom }}>
+      <Wall />
       <header>
         <h1>{me.name}</h1>
         <nav aria-label="Links">
@@ -50,6 +53,7 @@ export default function Desk({ onEnter }) {
         </nav>
       </header>
       <main className="stage">
+        <Bits {...room} />
         <button ref={computerRef} className="thing at-computer" onClick={() => enter()} aria-label="Computer: look around">
           <TinyScreen />
           <Cutout name="computer" />
@@ -64,6 +68,7 @@ export default function Desk({ onEnter }) {
           <Cutout name="resume" />
           <span className="tag">Résumé</span>
         </a>
+        <div className="dark" />
       </main>
       <footer>
         <button onClick={() => enter('credits')}>Photo credits</button>
