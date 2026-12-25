@@ -180,3 +180,8 @@ mark { background: var(--butter); color: var(--ink); padding: 1px 6px; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* credits */
+.slot-4 { --x: 0.5; --y: 22px; }
+.credits ul { display: grid; gap: 14px; }
+.credits li { display: grid; }

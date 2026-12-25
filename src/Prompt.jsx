@@ -6,6 +6,7 @@ const HELP = [
   'ls            list everything here',
   'open <name>   open a folder or project',
   'resume        open my résumé',
+  'credits       who took the photos',
   'clear         tidy up',
   'There is one more command. Think like a painter: "re____"',
 ]
@@ -39,6 +40,7 @@ export default function Prompt({ onOpen, onProject, onClear, onRedraw }) {
       if (project) return onProject(project.file), [`Opened ${project.title}.`]
       return [`No "${name}" here. Type ls to see what there is.`]
     }
+    if (cmd === 'credits' || (cmd === 'open' && name === 'credits')) return onOpen('credits'), ['Opened credits.']
     if (cmd === 'redraw') return onRedraw(), ['Starting from the first pixels...']
     return [`I don't know "${cmd}". Type help for the list.`]
   }

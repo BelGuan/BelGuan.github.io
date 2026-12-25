@@ -17,11 +17,11 @@ export const wallpaper = '/wallpaper.svg'
 // Anything left as null shows a plain paper stand-in.
 export const cutouts = {
   computer: '/desk/computer.webp',
-  about_me: null,
-  experience: null,
-  projects: null,
-  sketchbook: null,
-  resume: null,
+  about_me: '/desk/about_me.webp',
+  experience: '/desk/experience.webp',
+  projects: '/desk/projects.webp',
+  sketchbook: '/desk/sketchbook.webp',
+  resume: '/desk/resume.webp',
 }
 
 // Where the glass is on the computer picture, in %: left, top, width, height.
@@ -31,12 +31,58 @@ export const computerScreen = [29.2, 16.7, 44.6, 29.4]
 // Photos by other people. Their licences ask for this credit, so keep it.
 export const credits = [
   {
-    what: 'Computer photo',
-    by: 'Miloš Jurišić',
-    source: 'https://commons.wikimedia.org/wiki/File:Macintosh_Plus_PC.jpg',
-    licence: 'CC BY-SA 3.0',
-    licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
-    changes: 'cut out, logo removed, recoloured',
+    what: "Computer",
+    title: "Macintosh Plus PC",
+    by: "Miloš Jurišić",
+    source: "https://commons.wikimedia.org/wiki/File:Macintosh_Plus_PC.jpg",
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+    changes: "cut out, logo removed, recoloured",
+  },
+  {
+    what: "Polaroid",
+    title: "Polaroid _1",
+    by: "~Brenda-Starr~",
+    source: "https://www.flickr.com/photos/37753256@N08/4488425754",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0/",
+    changes: "smile added",
+  },
+  {
+    what: "Green book",
+    title: "Texture for Layer",
+    by: "Theresa Thompson",
+    source: "https://www.flickr.com/photos/22998854@N02/2888263683",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0/",
+    changes: "cut out, tilted, pages added",
+  },
+  {
+    what: "Sketch pad",
+    title: "Texture: Notebook Cover",
+    by: "Jeric Santiago",
+    source: "https://www.flickr.com/photos/75923499@N00/3058181989",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0/",
+    changes: "cut out",
+  },
+  {
+    what: "Floppy disks",
+    title: "Dead Media Society: 5 1/4' floppy disk",
+    by: "Kino Praxis",
+    source: "https://www.flickr.com/photos/22457710@N00/252074409",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0/",
+    changes: "cut out, relabelled, recoloured, tilted",
+  },
+  {
+    what: "Résumé page",
+    title: "Old Book Cover",
+    by: "Calsidyrose",
+    source: "https://www.flickr.com/photos/17557997@N02/4251912851",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0/",
+    changes: "cut out, text added, tilted",
   },
 ]
 

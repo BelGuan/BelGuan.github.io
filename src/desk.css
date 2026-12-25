@@ -16,6 +16,7 @@
 .desk nav a { padding: 12px 10px; text-decoration: none; }
 .desk nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .desk > footer { position: absolute; z-index: 3; left: 0; bottom: 0; padding: 0 clamp(14px, 3vw, 44px) 10px; font-size: 14px; line-height: 1.4; color: #5d5573; }
+.desk > footer button { min-height: 36px; text-decoration: underline; text-underline-offset: 3px; }
 .zooming > header, .zooming > footer, .zooming .tag { visibility: hidden; }
 
 .stage { position: absolute; left: 50%; top: 50%; width: calc(100 * var(--u)); height: calc(62.5 * var(--u)); translate: -50% -50%; }
@@ -28,11 +29,11 @@
 .thing:focus-visible { outline-offset: 6px; }
 
 .at-computer   { --x: 29.4; --y: 14; --w: 40; }
-.at-about_me   { --x: 10; --y: 14;   --w: 12.5; --r: -4deg; }
-.at-experience { --x: 7;  --y: 43;   --w: 19; }
-.at-sketchbook { --x: 74; --y: 23.5; --w: 13.5; }
-.at-projects   { --x: 87; --y: 45; --w: 11; --r: 3deg; }
-.at-resume     { --x: 72; --y: 51; --w: 12; }
+.at-about_me { --x: 11; --y: 13.5; --w: 12; --r: -4deg; }
+.at-experience { --x: 2.5; --y: 43.5; --w: 13.5; }
+.at-sketchbook { --x: 78; --y: 20.5; --w: 14.5; }
+.at-projects { --x: 74.5; --y: 48; --w: 16.5; --r: 0deg; }
+.at-resume { --x: 17.5; --y: 47; --w: 11; }
 .tiny-screen { position: absolute; image-rendering: pixelated; }
 
 /* Stop-motion wobble: three held poses, no smooth in-between */
@@ -50,11 +51,11 @@
   .desk { --u: min(100vw / 56, 1dvh); background: linear-gradient(var(--wall) calc(50% + 3.5 * var(--u)), #c98a86 0 calc(50% + 4.1 * var(--u)), var(--top) 0); }
   .stage { width: calc(56 * var(--u)); height: calc(100 * var(--u)); }
   .at-computer   { --x: 8; --y: 26; --w: 40; }
-  .at-about_me   { --x: 5; --y: 9; --w: 10; }
-  .at-sketchbook { --x: 40; --y: 9; --w: 9; }
-  .at-experience { --x: 4; --y: 72; --w: 19; }
-  .at-projects   { --x: 38; --y: 71.5; --w: 13; }
-  .at-resume     { --x: 21; --y: 83; --w: 16; }
+  .at-about_me { --x: 5; --y: 9; --w: 10; }
+  .at-sketchbook { --x: 40; --y: 8; --w: 9; }
+  .at-experience { --x: 2.5; --y: 72; --w: 15; }
+  .at-projects { --x: 36.5; --y: 73.5; --w: 17; }
+  .at-resume { --x: 21; --y: 74; --w: 12.5; }
 }
 @media (max-width: 700px) {
   .desk > header { padding: 10px 8px 0 14px; }

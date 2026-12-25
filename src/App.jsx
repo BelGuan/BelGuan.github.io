@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { me } from './content.js'
 import Cutout from './Cutout.jsx'
 import Desk from './Desk.jsx'
-import { folders } from './folders.jsx'
+import { folders, hidden } from './folders.jsx'
 import Prompt from './Prompt.jsx'
 import Wallpaper from './Wallpaper.jsx'
 import Window from './Window.jsx'
@@ -73,7 +73,7 @@ function Computer({ start, onLeave }) {
             </li>
           </ul>
 
-          {Object.entries(folders).map(([name, { title, View }], slot) =>
+          {Object.entries({ ...folders, ...hidden }).map(([name, { title, View }], slot) =>
             open.includes(name) ? (
               <Window
                 key={name}

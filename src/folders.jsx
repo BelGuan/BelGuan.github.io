@@ -1,4 +1,4 @@
-import { about, education, me, projects, roles, sketches } from './content.js'
+import { about, credits, education, me, projects, roles, sketches } from './content.js'
 
 const Text = ({ children }) =>
   children.startsWith('TODO') ? <mark>{children}</mark> : children
@@ -123,6 +123,32 @@ function Sketchbook() {
       ))}
     </div>
   )
+}
+
+function Credits() {
+  return (
+    <div className="note credits">
+      <p>The things on my desk are real photos, shared by people who let others reuse them. Thank you!</p>
+      <ul>
+        {credits.map((c) => (
+          <li key={c.source}>
+            <b>{c.what}</b>
+            <span>
+              <a href={c.source} target="_blank" rel="noreferrer">{c.title}</a> by {c.by}
+            </span>
+            <span className="quiet">
+              <a href={c.licenceUrl} target="_blank" rel="noreferrer">{c.licence}</a>, {c.changes}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+// Opened by the credits command or the link on the desk; it has no icon.
+export const hidden = {
+  credits: { title: 'credits.txt', View: Credits },
 }
 
 export const folders = {

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Cutout from './Cutout.jsx'
-import { computerScreen, credits, me, wallpaper } from './content.js'
+import { computerScreen, me, wallpaper } from './content.js'
 import { drawDithered } from './dither.js'
 import { folders } from './folders.jsx'
 
@@ -66,12 +66,7 @@ export default function Desk({ onEnter }) {
         </a>
       </main>
       <footer>
-        {credits.map((c) => (
-          <p key={c.source}>
-            <a href={c.source} target="_blank" rel="noreferrer">{c.what}</a> by {c.by},{' '}
-            <a href={c.licenceUrl} target="_blank" rel="noreferrer">{c.licence}</a>, {c.changes}
-          </p>
-        ))}
+        <button onClick={() => enter('credits')}>Photo credits</button>
       </footer>
     </div>
   )
