@@ -17,7 +17,21 @@ function place(name) {
   return style
 }
 
-const Photo = ({ name }) => <img src={`/scene/${name}.webp`} alt="" draggable="false" />
+// Every photo comes in two lights, stacked. Turning the lamp on or off fades
+// the evening one in or out.
+const Photo = ({ name }) => (
+  <>
+    <img src={`/scene/${name}-day.webp`} alt="" draggable="false" />
+    <img className="night" src={`/scene/${name}-night.webp`} alt="" draggable="false" />
+  </>
+)
+
+const Backdrop = ({ light }) => (
+  <picture>
+    <source media="(max-aspect-ratio: 3/4)" srcSet={`/scene/tall-${light}.webp`} />
+    <img className={`backdrop ${light}`} src={`/scene/wide-${light}.webp`} alt="" draggable="false" />
+  </picture>
+)
 
 // The computer's little screen: the drawing as pixels, a few files, and an
 // invitation. Zooming in blows the pixels up, and the desktop takes over.
@@ -99,13 +113,10 @@ export default function Desk({ onEnter }) {
   return (
     <div className={`desk ${zoom ? 'zooming' : ''} ${lampOn ? 'evening' : ''}`} ref={deskRef} style={zoom ?? undefined}>
       <main className="room">
-        <picture>
-          <source media="(max-aspect-ratio: 3/4)" srcSet="/scene/tall.webp" />
-          <img className="backdrop" src="/scene/wide.webp" alt="" draggable="false" />
-        </picture>
-        <div className="wall-glow" />
+        <Backdrop light="day" />
+        <Backdrop light="night" />
         <button className="cameras" aria-label="Old cameras: take a photo" onClick={() => setShots(shots + 1)} />
-        <Toy name="bushy" label="Plant" />
+        <Toy name="plant" label="Little plant on books" />
         <Toy name="brushes" label="Jar of brushes" />
         <button ref={computerRef} className="thing at-computer" style={place('computer')} onClick={() => enter()} aria-label="Open the computer: about me, experience, projects, sketchbook and résumé">
           <TinyScreen />
@@ -113,9 +124,7 @@ export default function Desk({ onEnter }) {
             <Photo name="computer" />
           </span>
         </button>
-        <div className="light" />
         <Toy name="lamp" label={lampOn ? 'Turn the lamp off' : 'Turn the lamp on'} onClick={() => setLampOn(!lampOn)} />
-        <div className="glow" />
       </main>
       <header>
         <h1>{me.name}</h1>
