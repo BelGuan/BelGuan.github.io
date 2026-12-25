@@ -26,7 +26,7 @@ export const cutouts = {
 
 // Where the glass is on the computer picture, in %: left, top, width, height.
 // The glass itself is see-through, so the drawing shows from behind it.
-export const computerScreen = [12.7, 23.6, 75.2, 41.5]
+export const computerScreen = [10.8, 17, 79, 46]
 
 // Photos by other people. Their licences ask for this credit, so keep it.
 export const credits = [

@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { computerScreen, me, wallpaper } from './content.js'
 import { drawDithered } from './dither.js'
-import { folders } from './folders.jsx'
 import scene from './scene.json'
 
 const ZOOM_MS = 750
@@ -20,20 +19,42 @@ function place(name) {
 
 const Photo = ({ name }) => <img src={`/scene/${name}.webp`} alt="" draggable="false" />
 
-// The computer's little screen shows the drawing as pixels. Zooming in blows
-// those pixels up, and the desktop picks up from there and sharpens them.
+// The computer's little screen: the drawing as pixels, a few files, and an
+// invitation. Zooming in blows the pixels up, and the desktop takes over.
+const PIXEL = 2
 function TinyScreen() {
   const ref = useRef(null)
   useEffect(() => {
     const img = new Image()
-    const draw = () => ref.current && img.naturalWidth && drawDithered(ref.current, img, ref.current.clientWidth / 100)
+    const draw = () => {
+      const canvas = ref.current
+      if (!canvas || !img.naturalWidth) return
+      canvas.style.width = canvas.style.height = '100%'
+      drawDithered(canvas, img, PIXEL)
+      // Whole pixels only, or the dots turn into stripes
+      canvas.style.width = `${canvas.width * PIXEL}px`
+      canvas.style.height = `${canvas.height * PIXEL}px`
+    }
     img.onload = draw
     img.src = wallpaper
     addEventListener('resize', draw)
     return () => removeEventListener('resize', draw)
   }, [])
   const [left, top, width, height] = computerScreen.map((n) => `${n}%`)
-  return <canvas ref={ref} className="tiny-screen" style={{ left, top, width, height }} />
+  return (
+    <span className="tiny-screen" style={{ left, top, width, height }}>
+      <canvas ref={ref} />
+      <span className="tiny-files" aria-hidden="true">
+        {[0, 1, 2, 3, 4].map((n) => (
+          <svg key={n} viewBox="0 0 12 10" shapeRendering="crispEdges">
+            <path fill="#2a2440" d="M0 0h6v1h6v9H0z" />
+            <path fill="#fffaf1" d="M1 1h4v1h6v7H1z" />
+          </svg>
+        ))}
+      </span>
+      <span className="tiny-hint" aria-hidden="true">click to open</span>
+    </span>
+  )
 }
 
 // Things that are only there to be played with: they hop when clicked.
@@ -86,26 +107,12 @@ export default function Desk({ onEnter }) {
         <button className="cameras" aria-label="Old cameras: take a photo" onClick={() => setShots(shots + 1)} />
         <Toy name="bushy" label="Plant" />
         <Toy name="brushes" label="Jar of brushes" />
-        <button ref={computerRef} className="thing at-computer" style={place('computer')} onClick={() => enter()} aria-label="Computer: look around">
+        <button ref={computerRef} className="thing at-computer" style={place('computer')} onClick={() => enter()} aria-label="Open the computer: about me, experience, projects, sketchbook and résumé">
           <TinyScreen />
           <span className="photo">
             <Photo name="computer" />
           </span>
         </button>
-        {['projects', 'about_me', 'experience', 'sketchbook'].map((name) => (
-          <button key={name} className={`thing at-${name}`} style={place(name)} onClick={() => enter(name)}>
-            <span className="photo">
-              <Photo name={name} />
-            </span>
-            <span className="tag">{folders[name].label}</span>
-          </button>
-        ))}
-        <a className="thing at-resume" style={place('resume')} href={me.resume} target="_blank" rel="noreferrer">
-          <span className="photo">
-            <Photo name="resume" />
-          </span>
-          <span className="tag">Résumé</span>
-        </a>
         <div className="light" />
         <Toy name="lamp" label={lampOn ? 'Turn the lamp off' : 'Turn the lamp on'} onClick={() => setLampOn(!lampOn)} />
         <div className="glow" />
