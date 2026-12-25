@@ -1,9 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import { computerScreen, me, wallpaper } from './content.js'
 import { drawDithered } from './dither.js'
-import scene from './scene.json'
+import sceneNow from './scene.json'
+import sceneLow from './scene-low.json'
 
 const ZOOM_MS = 750
+
+// TEMPORARY: three arrangements of the room to choose between. Once one is
+// picked, keep its photos and remove the switch.
+const layouts = { now: 'Now', closer: 'Closer', lower: 'Lower' }
+const firstLayout = new URLSearchParams(location.search).get('room') ?? 'lower'
+let scene = sceneNow
+let folder = '/scene'
 
 // scene.json says where each object sits, in % of the room photo. There is one
 // arrangement for wide windows and one for tall ones; desk.css picks.
@@ -21,15 +29,15 @@ function place(name) {
 // the evening one in or out.
 const Photo = ({ name }) => (
   <>
-    <img src={`/scene/${name}-day.webp`} alt="" draggable="false" />
-    <img className="night" src={`/scene/${name}-night.webp`} alt="" draggable="false" />
+    <img src={`${folder}/${name}-day.webp`} alt="" draggable="false" />
+    <img className="night" src={`${folder}/${name}-night.webp`} alt="" draggable="false" />
   </>
 )
 
 const Backdrop = ({ light }) => (
   <picture>
-    <source media="(max-aspect-ratio: 3/4)" srcSet={`/scene/tall-${light}.webp`} />
-    <img className={`backdrop ${light}`} src={`/scene/wide-${light}.webp`} alt="" draggable="false" />
+    <source media="(max-aspect-ratio: 3/4)" srcSet={`${folder}/tall-${light}.webp`} />
+    <img className={`backdrop ${light}`} src={`${folder}/wide-${light}.webp`} alt="" draggable="false" />
   </picture>
 )
 
@@ -95,24 +103,27 @@ export default function Desk({ onEnter }) {
   const [zoom, setZoom] = useState(null)
   const [lampOn, setLampOn] = useState(true)
   const [shots, setShots] = useState(0)
+  const [layout, setLayout] = useState(firstLayout in layouts ? firstLayout : 'lower')
+  scene = layout === 'lower' ? sceneLow : sceneNow
+  folder = layout === 'lower' ? '/scene/low' : '/scene'
   const deskRef = useRef(null)
   const computerRef = useRef(null)
 
-  function enter(folder) {
+  function enter(name) {
     if (zoom) return
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return onEnter(folder)
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return onEnter(name)
     const s = computerRef.current.querySelector('canvas').getBoundingClientRect()
     const { clientWidth: w, clientHeight: h } = deskRef.current
     const scale = Math.max(w / s.width, h / s.height)
     const x = w / 2 - scale * (s.left + s.width / 2)
     const y = h / 2 - scale * (s.top + s.height / 2)
     setZoom({ transform: `translate(${x}px, ${y}px) scale(${scale})`, transitionDuration: `${ZOOM_MS}ms` })
-    setTimeout(() => onEnter(folder), ZOOM_MS)
+    setTimeout(() => onEnter(name), ZOOM_MS)
   }
 
   return (
     <div className={`desk ${zoom ? 'zooming' : ''} ${lampOn ? 'evening' : ''}`} ref={deskRef} style={zoom ?? undefined}>
-      <main className="room">
+      <main className={`room ${layout}`} key={layout}>
         <Backdrop light="day" />
         <Backdrop light="night" />
         <button className="cameras" aria-label="Old cameras: take a photo" onClick={() => setShots(shots + 1)} />
@@ -134,6 +145,20 @@ export default function Desk({ onEnter }) {
           <a href={`mailto:${me.email}`}>Email</a>
         </nav>
       </header>
+      <div className="switch" role="group" aria-label="Compare rooms">
+        {Object.entries(layouts).map(([key, label], i) => (
+          <button
+            key={key}
+            aria-pressed={layout === key}
+            onClick={() => {
+              history.replaceState(null, '', `?room=${key}`)
+              setLayout(key)
+            }}
+          >
+            {i + 1} {label}
+          </button>
+        ))}
+      </div>
       <footer>
         <button onClick={() => enter('credits')}>Photo credits</button>
       </footer>
