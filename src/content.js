@@ -390,6 +390,87 @@ export const credits = [
     licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
     changes: 'cropped, relit',
   },
+  {
+    what: 'Lamp switch sound',
+    title: "Bedside Lamp Switch On/Off",
+    by: 'simong1006',
+    source: 'https://freesound.org/people/simong1006/sounds/548156/',
+    licence: 'CC0',
+    licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    changes: 'two clicks cut out',
+  },
+  {
+    what: 'Rolling chair sound',
+    title: 'Chair Rolling on Wood - Fast and Slow',
+    by: 'neverak',
+    source: 'https://freesound.org/people/neverak/sounds/708603/',
+    licence: 'CC0',
+    licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    changes: 'three pushes cut out, muffled',
+  },
+  {
+    what: 'Clothes rustling sound',
+    title: 'Shirt Clothing Movement',
+    by: 'leonelmail',
+    source: 'https://freesound.org/people/leonelmail/sounds/429080/',
+    licence: 'CC0',
+    licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    changes: 'two moments cut out, muffled',
+  },
+  {
+    what: 'Cassette radio',
+    title: 'Vintage radio cassette recorder on shelf',
+    by: 'Anmol Arora',
+    source: 'https://unsplash.com/photos/js1prKAQF7s',
+    licence: 'Unsplash License',
+    licenceUrl: 'https://unsplash.com/license',
+    changes: 'cut out, recoloured, relit',
+  },
+  {
+    what: 'Radio music',
+    title: 'Busted Jazz',
+    by: 'HoliznaCC0',
+    source: 'https://freemusicarchive.org/music/holiznacc0/lo-fi-and-chill/busted-jazz/',
+    licence: 'CC0',
+    licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    changes: 'none',
+  },
+  {
+    what: 'Radio music',
+    title: 'Morning Coffee',
+    by: 'HoliznaCC0',
+    source: 'https://freemusicarchive.org/music/holiznacc0/lo-fi-and-chill/morning-coffee/',
+    licence: 'CC0',
+    licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    changes: 'none',
+  },
+  {
+    what: 'Radio music',
+    title: 'Autumn',
+    by: 'HoliznaCC0',
+    source: 'https://freemusicarchive.org/music/holiznacc0/lo-fi-and-chill/autumn/',
+    licence: 'CC0',
+    licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    changes: 'none',
+  },
+  {
+    what: 'Radio music',
+    title: 'Vintage',
+    by: 'HoliznaCC0',
+    source: 'https://freemusicarchive.org/music/holiznacc0/lo-fi-and-chill/vintagemp3/',
+    licence: 'CC0',
+    licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    changes: 'none',
+  },
+  {
+    what: 'Radio music',
+    title: 'A Little Shade',
+    by: 'HoliznaCC0',
+    source: 'https://freemusicarchive.org/music/holiznacc0/lo-fi-and-chill/a-little-shade/',
+    licence: 'CC0',
+    licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    changes: 'none',
+  },
 ]
 
 export const about = [
@@ -470,3 +551,12 @@ export const projects = [
 
 // Add drawings like: { src: '/drawings/fox.jpg', title: 'Fox', year: 2025 }
 export const sketches = []
+
+// What the radio plays, in order. Put more .mp3 files in public/music.
+export const songs = [
+  { title: 'Busted Jazz', file: '/music/busted-jazz.mp3' },
+  { title: 'Morning Coffee', file: '/music/morning-coffee.mp3' },
+  { title: 'Autumn', file: '/music/autumn.mp3' },
+  { title: 'Vintage', file: '/music/vintage.mp3' },
+  { title: 'A Little Shade', file: '/music/a-little-shade.mp3' },
+]

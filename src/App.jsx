@@ -3,7 +3,9 @@ import { me } from './content.js'
 import Cutout from './Cutout.jsx'
 import Desk from './Desk.jsx'
 import { folders, hidden } from './folders.jsx'
+import NowPlaying from './NowPlaying.jsx'
 import Prompt from './Prompt.jsx'
+import { scootChair } from './sound.js'
 import Wallpaper from './Wallpaper.jsx'
 import Window from './Window.jsx'
 
@@ -105,6 +107,7 @@ function Computer({ start, onLeave }) {
       </div>
       <div className="chin">
         <button onClick={onLeave}>Back to the desk</button>
+        <NowPlaying />
         <i aria-hidden="true" />
       </div>
     </div>
@@ -113,9 +116,13 @@ function Computer({ start, onLeave }) {
 
 export default function App() {
   const [view, setView] = useState({ at: 'desk' })
+  const leave = () => {
+    scootChair()
+    setView({ at: 'desk' })
+  }
   return view.at === 'desk' ? (
     <Desk onEnter={(start) => setView({ at: 'computer', start })} />
   ) : (
-    <Computer start={view.start} onLeave={() => setView({ at: 'desk' })} />
+    <Computer start={view.start} onLeave={leave} />
   )
 }

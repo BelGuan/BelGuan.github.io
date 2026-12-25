@@ -2,11 +2,13 @@
 .desk {
   position: fixed;
   inset: 0;
-  overflow: hidden;
+  overflow: clip;
   background: #2b2230;
   transform-origin: 0 0;
   transition: transform 0s cubic-bezier(0.6, 0, 0.3, 1);
 }
+.view { position: absolute; inset: 0; transform-origin: 0 0; touch-action: none; user-select: none; }
+.view.dragging, .view.dragging * { cursor: grabbing; }
 .room {
   --ratio: calc(4420 / 4560);
   position: absolute;
@@ -42,9 +44,12 @@
 .desk nav { display: flex; gap: 8px; }
 .desk nav a, .desk > footer button { display: inline-flex; align-items: center; min-height: 36px; padding: 0 10px; background: var(--paper); color: var(--ink); font-size: 15px; text-decoration: none; }
 .desk nav a:hover, .desk > footer button:hover { background: var(--ink); color: var(--paper); }
-.desk > footer { position: absolute; right: clamp(14px, 3vw, 40px); bottom: 12px; }
+.desk > footer { position: absolute; right: clamp(14px, 3vw, 40px); bottom: 12px; display: flex; gap: 8px; }
+.hint { position: absolute; left: clamp(14px, 3vw, 40px); bottom: 12px; padding: 5px 10px; background: var(--paper); font: 19px/1.1 var(--pixel); rotate: -1deg; box-shadow: 0 2px 6px #1a101066; pointer-events: none; }
+.hint .touch { display: none; }
+@media (hover: none) and (max-width: 1100px) { .hint .touch { display: inline; } .hint .mouse { display: none; } }
 .desk > footer button { min-height: 30px; font-size: 13px; }
-.zooming > header, .zooming > footer, .zooming :is(.tiny-hint, .tiny-files) { visibility: hidden; }
+.zooming > header, .zooming > footer, .zooming > .hint, .zooming :is(.tiny-hint, .tiny-files) { visibility: hidden; }
 .flash { position: absolute; inset: 0; background: #fff; pointer-events: none; animation: flash 0.5s ease-out forwards; }
 @keyframes flash { from { opacity: 0.95; } to { opacity: 0; } }
 
@@ -70,6 +75,7 @@
   .cameras { left: 8%; width: 68%; }
 }
 @media (max-width: 700px) {
+  .hint { bottom: 52px; }
   .desk > header { padding: 10px 10px 0 14px; }
   .desk h1 { font-size: 24px; padding: 4px 8px 5px; white-space: nowrap; }
   .desk nav { gap: 4px; }
@@ -77,16 +83,17 @@
 }
 @media (prefers-reduced-motion: reduce) { .photo, .cutout, .flash { animation: none !important; } .flash { display: none; } }
 
-/* TEMPORARY: the three rooms to compare, and their switch */
-.room.closer { width: max(118vw, 128dvh * var(--ratio)); translate: -54% 0; }
-.room.lower { --ratio: calc(4420 / 3760); width: max(105vw, 100dvh * var(--ratio)); translate: -52% 0; }
-.lower .cameras { top: 33%; height: 10.4%; }
-@media (max-aspect-ratio: 3/4) {
-  .room.closer { translate: -50% 0; }
-  .room.lower { --ratio: calc(3140 / 3760); translate: -50% 0; }
-}
-.switch { position: absolute; left: clamp(14px, 3vw, 40px); bottom: 12px; display: flex; gap: 4px; }
-.switch button { min-height: 32px; padding: 0 10px; font-size: 14px; background: var(--paper); color: var(--ink); }
-.switch button[aria-pressed='true'] { background: #c8463c; color: #fffaf1; }
-.zooming .switch { visibility: hidden; }
-@media (max-width: 700px) { .switch button { padding: 0 7px; font-size: 13px; } }
+/* Radio. The dial lights up while it plays. */
+.at-radio .dial { position: absolute; left: 49.7%; top: 20.5%; width: 41.5%; height: 12.8%; background: radial-gradient(circle at 25% 60%, #ffd98a, #ff9d3c99 45%, #ff8a2a55); mix-blend-mode: screen; opacity: 0; transition: opacity 0.6s; }
+.at-radio .dial.on { opacity: 0.9; box-shadow: 0 0 14px #ffab4d88; }
+.at-radio .tag { position: absolute; left: 50%; top: 50%; translate: -50% -50%; padding: 3px 8px; background: var(--paper); color: var(--ink); font: 17px/1.1 var(--pixel); white-space: nowrap; opacity: 0; transition: opacity 0.15s; }
+.at-radio:hover .tag, .at-radio:focus-visible .tag { opacity: 1; }
+.now-playing { display: flex; align-items: center; gap: 10px; font: 19px/1.1 var(--pixel); }
+.now-playing button { text-decoration: underline; text-underline-offset: 3px; }
+.now-playing button:hover { color: var(--coral); }
+.desk > .now-playing { position: absolute; left: clamp(14px, 3vw, 40px); bottom: 12px; padding: 7px 12px; background: var(--paper); box-shadow: 0 2px 6px #1a101066; }
+.zooming > .now-playing { visibility: hidden; }
+@media (max-width: 700px) { .desk > .now-playing { bottom: 52px; } }
+.chin { gap: 12px; white-space: nowrap; }
+.chin .now-playing span { overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 480px) { .chin { font-size: 19px; } .chin .now-playing { font-size: 17px; gap: 8px; } }
