@@ -46,7 +46,9 @@ mark { background: var(--butter); color: var(--ink); padding: 1px 6px; }
   border-radius: 18px;
   box-shadow: 0 0 0 4px var(--ink), 0 0 0 9px #bda9a5, 0 2px 0 9px #fff6ea;
 }
-.chin { height: 42px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 14px 0; font: 21px var(--pixel); color: #6b5a68; }
+.chin { height: 42px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 14px 0; font: 21px var(--pixel); color: var(--ink); }
+.chin button { padding: 4px 8px; margin-left: -8px; }
+.chin button:hover { text-decoration: underline; text-underline-offset: 3px; }
 .chin i { width: 22px; height: 7px; background: var(--coral); box-shadow: inset 0 -2px #0003; }
 
 /* Wallpaper */
@@ -72,9 +74,10 @@ mark { background: var(--butter); color: var(--ink); padding: 1px 6px; }
 .desktop { position: relative; flex: 1; min-height: 0; }
 .icons { height: 100%; width: max-content; padding: 18px 14px; display: flex; flex-flow: column wrap; align-content: flex-start; gap: 6px 10px; }
 .icons button, .icons a { width: 116px; padding: 8px 4px; display: grid; justify-items: center; gap: 6px; text-decoration: none; }
-.icons svg { width: 48px; height: 48px; }
-.icons span { font: 21px/1.1 var(--pixel); padding: 2px 7px; background: var(--paper); }
-.icons :is(button, a):hover span, .icons :focus-visible span { background: var(--ink); color: var(--paper); }
+.icons .cutout { width: 60px; height: 52px; }
+.icons .cutout > * { width: 100%; height: 100%; object-fit: contain; }
+.icons span:not(.cutout) { font: 21px/1.1 var(--pixel); padding: 2px 7px; background: var(--paper); }
+.icons :is(button, a):hover span:not(.cutout), .icons :focus-visible span:not(.cutout) { background: var(--ink); color: var(--paper); }
 
 /* Windows */
 .window {
@@ -122,7 +125,7 @@ mark { background: var(--butter); color: var(--ink); padding: 1px 6px; }
 .projects ul button[aria-pressed='true'] { background: var(--dusk); color: var(--paper); }
 .projects article { padding: 18px 22px 24px; display: grid; gap: 10px; justify-items: start; align-content: start; }
 .projects h3 { font-size: 24px; line-height: 1.15; }
-.projects img, .no-image { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; border: 2px solid var(--ink); }
+.projects img, .no-image { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 2px solid var(--ink); }
 .no-image { display: grid; place-items: center; border-style: dashed; }
 .quiet { color: #5d5573; font-size: 16px; }
 
@@ -149,7 +152,7 @@ mark { background: var(--butter); color: var(--ink); padding: 1px 6px; }
 @media (max-width: 700px) {
   .monitor { padding: 8px 8px 0; }
   .screen { border-radius: 12px; box-shadow: 0 0 0 3px var(--ink); }
-  .chin { height: 30px; font-size: 15px; padding-top: 2px; }
+  .chin { height: 36px; font-size: 19px; padding-top: 2px; }
   .topbar { gap: 6px; padding: 0 10px; }
   .topbar h1 { font-size: 23px; }
   .topbar nav { gap: 0; }
@@ -158,7 +161,7 @@ mark { background: var(--butter); color: var(--ink); padding: 1px 6px; }
   .icons { width: 100%; height: auto; display: grid; grid-template-columns: repeat(3, 1fr); padding: 18px 6px; }
   .icons li { display: grid; justify-items: center; }
   .icons button, .icons a { width: 100%; }
-  .icons span { font-size: 20px; }
+  .icons span:not(.cutout) { font-size: 20px; }
   .window, .window.slot-2 { inset: 0 !important; width: 100%; max-height: none; border: 0; box-shadow: none; }
   .window > header { cursor: default; }
   .window > header button { height: 44px; }
@@ -170,8 +173,8 @@ mark { background: var(--butter); color: var(--ink); padding: 1px 6px; }
 
 /* Short, wide screens: keep the monitor from eating the space */
 @media (max-height: 560px) {
-  .chin { height: 18px; font-size: 0; }
-  .icons svg { width: 36px; height: 36px; }
+  .chin { height: 28px; font-size: 17px; padding-top: 0; }
+  .icons .cutout { width: 40px; height: 36px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

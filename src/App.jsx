@@ -1,44 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { me } from './content.js'
+import Cutout from './Cutout.jsx'
+import Desk from './Desk.jsx'
 import { folders } from './folders.jsx'
 import Prompt from './Prompt.jsx'
 import Wallpaper from './Wallpaper.jsx'
 import Window from './Window.jsx'
-
-// 16x16 pixel icons: [colour, path]
-const FOLDER = [
-  ['var(--ink)', 'M1 2h6v1h1v1h7v10H1z'],
-  ['var(--butter)', 'M2 3h4v1h1v1h7v8H2z'],
-  ['var(--paper)', 'M2 6h12v1H2z'],
-]
-const page = (...marks) => [
-  ['var(--ink)', 'M2 1h9v1h1v1h1v1h1v11H2z'],
-  ['var(--paper)', 'M3 2h7v3h3v9H3z'],
-  ...marks,
-]
-const ICONS = {
-  about_me: page(['var(--ink)', 'M5 7h6v1H5zM5 9h6v1H5zM5 11h4v1H5z']),
-  experience: page(
-    ['var(--dusk)', 'M5 7h2v1H5zM8 7h3v1H8zM6 9h5v1H6z'],
-    ['var(--coral)', 'M6 11h3v1H6z'],
-  ),
-  projects: FOLDER,
-  sketchbook: [
-    ['var(--ink)', 'M1 2h14v12H1z'],
-    ['var(--butter)', 'M2 3h12v10H2z'],
-    ['var(--coral)', 'M9 4h3v3H9z'],
-    ['var(--dusk)', 'M2 11h1v-1h1V9h1V8h2v1h1v1h1v1h2v-1h2v1h1v2H2z'],
-  ],
-  resume: page(['var(--coral)', 'M5 6h3v3H5z'], ['var(--ink)', 'M9 7h2v1H9zM5 10h6v1H5zM5 12h5v1H5z']),
-}
-
-const Icon = ({ name }) => (
-  <svg viewBox="0 0 16 16" shapeRendering="crispEdges" aria-hidden="true">
-    {ICONS[name].map(([fill, d]) => (
-      <path key={d} fill={fill} d={d} />
-    ))}
-  </svg>
-)
 
 function Clock() {
   const [now, setNow] = useState(() => new Date())
@@ -49,8 +16,8 @@ function Clock() {
   return <time>{now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</time>
 }
 
-export default function App() {
-  const [open, setOpen] = useState([]) // folder names, back to front
+function Computer({ start, onLeave }) {
+  const [open, setOpen] = useState(start ? [start] : []) // folder names, back to front
   const [project, setProject] = useState(null)
   const [replay, setReplay] = useState(0)
   const icons = useRef({})
@@ -64,7 +31,11 @@ export default function App() {
   }
 
   useEffect(() => {
-    const onKey = (e) => e.key === 'Escape' && open.length && close(open.at(-1))
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return
+      if (open.length) close(open.at(-1))
+      else onLeave()
+    }
     addEventListener('keydown', onKey)
     return () => removeEventListener('keydown', onKey)
   }, [open])
@@ -89,14 +60,14 @@ export default function App() {
             {Object.keys(folders).map((name) => (
               <li key={name}>
                 <button ref={(el) => (icons.current[name] = el)} onClick={() => show(name)}>
-                  <Icon name={name} />
+                  <Cutout name={name} />
                   <span>{name}</span>
                 </button>
               </li>
             ))}
             <li>
               <a href={me.resume} target="_blank" rel="noreferrer">
-                <Icon name="resume" />
+                <Cutout name="resume" />
                 <span>resume.pdf</span>
               </a>
             </li>
@@ -132,10 +103,19 @@ export default function App() {
         />
         <div className="scanlines" aria-hidden="true" />
       </div>
-      <div className="chin" aria-hidden="true">
-        <span>belinda</span>
-        <i />
+      <div className="chin">
+        <button onClick={onLeave}>Back to the desk</button>
+        <i aria-hidden="true" />
       </div>
     </div>
+  )
+}
+
+export default function App() {
+  const [view, setView] = useState({ at: 'desk' })
+  return view.at === 'desk' ? (
+    <Desk onEnter={(start) => setView({ at: 'computer', start })} />
+  ) : (
+    <Computer start={view.start} onLeave={() => setView({ at: 'desk' })} />
   )
 }

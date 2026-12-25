@@ -77,7 +77,7 @@ function Projects({ selected, onSelect }) {
       </ul>
       <article aria-live="polite">
         {p.image ? (
-          <img src={p.image} alt={`Screenshot of ${p.title}`} />
+          <img src={p.image} alt={p.title} />
         ) : (
           <p className="no-image">
             <mark>TODO: screenshot</mark>
@@ -126,8 +126,8 @@ function Sketchbook() {
 }
 
 export const folders = {
-  about_me: { title: 'about_me.txt', View: About },
-  experience: { title: 'experience.py', View: Experience },
-  projects: { title: 'projects', View: Projects },
-  sketchbook: { title: 'sketchbook', View: Sketchbook },
+  about_me: { title: 'about_me.txt', label: 'About me', View: About },
+  experience: { title: 'experience.py', label: 'Experience', View: Experience },
+  projects: { title: 'projects', label: 'Projects', View: Projects },
+  sketchbook: { title: 'sketchbook', label: 'Sketchbook', View: Sketchbook },
 }

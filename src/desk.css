@@ -1,0 +1,65 @@
+/* The desk. Everything is placed in --u units, so the scene scales as one picture. */
+.desk {
+  --u: min(1vw, 1.6vh);
+  --wall: #dfa39b;
+  --top: #fbf1e3;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  transform-origin: 0 0;
+  transition: transform 0s cubic-bezier(0.6, 0, 0.3, 1);
+  background: linear-gradient(var(--wall) calc(50% + 10.5 * var(--u)), #c98a86 0 calc(50% + 11 * var(--u)), var(--top) 0);
+}
+.desk > header { position: absolute; z-index: 3; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 18px clamp(16px, 3vw, 44px); }
+.desk h1 { font: 38px/1 var(--pixel); }
+.desk nav { display: flex; }
+.desk nav a { padding: 12px 10px; text-decoration: none; }
+.desk nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.desk > footer { position: absolute; z-index: 3; left: 0; bottom: 0; padding: 0 clamp(14px, 3vw, 44px) 10px; font-size: 14px; line-height: 1.4; color: #5d5573; }
+.zooming > header, .zooming > footer, .zooming .tag { visibility: hidden; }
+
+.stage { position: absolute; left: 50%; top: 50%; width: calc(100 * var(--u)); height: calc(62.5 * var(--u)); translate: -50% -50%; }
+.thing { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); display: grid; justify-items: center; gap: 8px; text-decoration: none; }
+.cutout { display: block; width: 100%; filter: drop-shadow(calc(0.35 * var(--u, 4px)) calc(0.45 * var(--u, 4px)) 0 #2a244038); }
+.cutout > * { display: block; width: 100%; height: auto; }
+.thing .cutout { rotate: var(--r, 0deg); }
+.tag { font: 22px/1.1 var(--pixel); background: var(--paper); padding: 3px 9px; white-space: nowrap; }
+.thing:hover .tag, .thing:focus-visible .tag { background: var(--ink); color: var(--paper); }
+.thing:focus-visible { outline-offset: 6px; }
+
+.at-computer   { --x: 29.4; --y: 14; --w: 40; }
+.at-about_me   { --x: 10; --y: 14;   --w: 12.5; --r: -4deg; }
+.at-experience { --x: 7;  --y: 43;   --w: 19; }
+.at-sketchbook { --x: 74; --y: 23.5; --w: 13.5; }
+.at-projects   { --x: 87; --y: 45; --w: 11; --r: 3deg; }
+.at-resume     { --x: 72; --y: 51; --w: 12; }
+.tiny-screen { position: absolute; image-rendering: pixelated; }
+
+/* Stop-motion wobble: three held poses, no smooth in-between */
+@media (hover: hover) {
+  .thing:not(.at-computer):hover .cutout, .icons :is(button, a):hover .cutout { animation: wobble 0.6s steps(1) infinite; }
+}
+@keyframes wobble {
+  0% { transform: rotate(-2deg); }
+  33% { transform: rotate(1.5deg) translateY(-2px); }
+  66% { transform: rotate(-0.5deg) translateY(1px); }
+}
+
+/* Tall screens: the computer up top, the things spread on the desk below */
+@media (max-aspect-ratio: 1/1) {
+  .desk { --u: min(100vw / 56, 1dvh); background: linear-gradient(var(--wall) calc(50% + 3.5 * var(--u)), #c98a86 0 calc(50% + 4.1 * var(--u)), var(--top) 0); }
+  .stage { width: calc(56 * var(--u)); height: calc(100 * var(--u)); }
+  .at-computer   { --x: 8; --y: 26; --w: 40; }
+  .at-about_me   { --x: 5; --y: 9; --w: 10; }
+  .at-sketchbook { --x: 40; --y: 9; --w: 9; }
+  .at-experience { --x: 4; --y: 72; --w: 19; }
+  .at-projects   { --x: 38; --y: 71.5; --w: 13; }
+  .at-resume     { --x: 21; --y: 83; --w: 16; }
+}
+@media (max-width: 700px) {
+  .desk > header { padding: 10px 8px 0 14px; }
+  .desk h1 { font-size: 28px; white-space: nowrap; }
+  .desk nav a { padding: 12px 6px; font-size: 15px; }
+  .tag { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .cutout { animation: none !important; } }

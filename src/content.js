@@ -12,6 +12,34 @@ export const me = {
 // To use your own drawing: put it in public/, then change this path.
 export const wallpaper = '/wallpaper.svg'
 
+// Your cut-out photos. Save each as a PNG with a see-through background in
+// public/desk/, then write its path here, e.g. '/desk/computer.png'.
+// Anything left as null shows a plain paper stand-in.
+export const cutouts = {
+  computer: '/desk/computer.webp',
+  about_me: null,
+  experience: null,
+  projects: null,
+  sketchbook: null,
+  resume: null,
+}
+
+// Where the glass is on the computer picture, in %: left, top, width, height.
+// The glass itself is see-through, so the drawing shows from behind it.
+export const computerScreen = [29.2, 16.7, 44.6, 29.4]
+
+// Photos by other people. Their licences ask for this credit, so keep it.
+export const credits = [
+  {
+    what: 'Computer photo',
+    by: 'Miloš Jurišić',
+    source: 'https://commons.wikimedia.org/wiki/File:Macintosh_Plus_PC.jpg',
+    licence: 'CC BY-SA 3.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+    changes: 'cut out, logo removed, recoloured',
+  },
+]
+
 export const about = [
   "Hi, I'm Belinda. I study Information Technology at McGill, with a minor in Computer Science, and I draw.",
   'Lately I build things for people whom software tends to forget: a way for patients who can only move their eyes to run their own room, and a fix to the screen reader NVDA.',
@@ -54,7 +82,7 @@ export const projects = [
     file: 'minimeyes',
     title: 'MinimEyes',
     when: 'McGill CodeJam 16',
-    image: null,
+    image: '/minimeyes.png',
     text: "Lets patients who can only move their eyes control their room and talk to nurses, using an ordinary webcam. I led integration for our team of three; a Claude agent learns each patient's routines and asks first.",
     tools: 'Python, FastAPI, MediaPipe, OpenCV, Claude API',
     links: [{ label: 'Code on GitHub', url: 'https://github.com/leahe05/MinimEyes' }],
