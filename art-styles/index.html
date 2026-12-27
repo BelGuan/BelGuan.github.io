@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Art styles for my room</title>
+    <link rel="icon" href="/favicon.svg" />
+    <style>
+      * { box-sizing: border-box; margin: 0; }
+      body { background: #fbf4e8; color: #2a2440; font: 17px/1.5 'Atkinson Hyperlegible', sans-serif; padding: 20px clamp(14px, 3vw, 40px) 60px; }
+      header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; margin-bottom: 14px; }
+      h1, h2, button b, #next { font-family: 'Jersey 15', monospace; font-weight: 400; }
+      h1 { font-size: 34px; line-height: 1.1; }
+      a { color: inherit; text-underline-offset: 3px; padding: 8px 0; }
+      #stage { position: relative; aspect-ratio: 16 / 10; width: min(100%, 76vh * 1.6); margin: 0 auto; background: #2a2440; }
+      #stage > * { display: block; width: 100%; height: 100%; border: 0; }
+      [hidden] { display: none !important; }
+      #about { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; align-items: start; width: min(100%, 76vh * 1.6); margin: 12px auto 26px; }
+      h2 { font-size: 30px; line-height: 1.1; }
+      #about p { max-width: 62ch; grid-column: 1; min-height: 4.5em; }
+      #next { grid-area: 1 / 2; font-size: 23px; }
+      #all { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+      button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+      #next { background: #2a2440; color: #fffaf1; padding: 8px 14px; }
+      #all button { width: 100%; }
+      #all canvas { display: block; width: 100%; aspect-ratio: 16 / 10; background: #e8dccb; outline: 2px solid #0000; outline-offset: 3px; }
+      #all button[aria-pressed='true'] canvas { outline-color: #2a2440; }
+      #all b { font-size: 24px; display: block; margin-top: 6px; }
+      :focus-visible { outline: 3px solid #d4493f; outline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Ways to draw my room</h1>
+      <a href="/">Back to my site</a>
+    </header>
+    <main>
+      <div id="stage"></div>
+      <div id="about"><h2></h2><button id="next">Next style</button><p aria-live="polite"></p></div>
+      <ul id="all"></ul>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
