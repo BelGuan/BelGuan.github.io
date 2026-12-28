@@ -979,18 +979,18 @@ export async function buildPs1() {
   screen.position.copy(P(1410, 2060, 7.5))
   scene.add(screen)
 
-  // The drawing goes on the little screen
-  const art = await load('/wallpaper.svg')
+  // The desktop goes on the little screen: hill, a column of files, a taskbar
+  const art = await load('/desktop/meadow.png')
   const g = parts.computer.children[0].userData.pic.getContext('2d')
-  const r = max(116 / art.width, 80 / art.height)
-  g.drawImage(art, (116 - art.width * r) / 2, (80 - art.height * r) / 2, art.width * r, art.height * r)
-  for (let i = 0; i < 5; i++) {
-    const x = 8 + i * 21
-    g.fillStyle = '#2a2440'
-    g.fillRect(x, 8, 8, 3), g.fillRect(x, 10, 16, 13)
-    g.fillStyle = '#fffaf1'
-    g.fillRect(x + 1, 9, 6, 3), g.fillRect(x + 1, 11, 14, 11)
-  }
+  const r = 80 / art.height
+  g.drawImage(art, (116 - art.width * r) * 0.7, 0, art.width * r, 80)
+  const files = ['about_me', 'experience', 'projects', 'sketchbook', 'resume', 'github', 'linkedin', 'email']
+  for (const [i, name] of files.entries()) g.drawImage(await load(`/desktop/${name}.png`), i < 5 ? 5 : 99, 4 + (i < 5 ? i : i - 5) * 13, 12, 12)
+  const bar = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h) }
+  bar(0, 71, 116, 9, '#cdc8c0'), bar(0, 71, 116, 1, '#ffffff')
+  bar(2, 73, 22, 6, '#1b1722'), bar(2, 73, 21, 5, '#ffffff'), bar(3, 74, 20, 4, '#dcd7cf')
+  bar(5, 74, 5, 2, '#dc3f35'), bar(6, 76, 3, 2, '#fff0d2'), bar(12, 75, 9, 2, '#1b1722')
+  bar(96, 73, 18, 6, '#a9a39b')
 
   // ---------- drawing ----------
   const ghost = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false })

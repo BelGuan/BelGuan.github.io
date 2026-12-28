@@ -1,25 +1,26 @@
 import { useEffect, useRef, useState } from 'react'
 import { projects } from './content.js'
-import { folders } from './folders.jsx'
+
+const FILES = ['about_me', 'experience', 'projects', 'sketchbook', 'resume']
 
 const HELP = [
   'ls            list everything here',
   'open <name>   open a folder or project',
   'resume        open my résumé',
   'credits       who took the photos',
-  'clear         tidy up',
+  'clear         wipe this window',
   'There is one more command. Think like a painter: "re____"',
 ]
 
-export default function Prompt({ onOpen, onProject, onClear, onRedraw }) {
+export default function Prompt({ onOpen, onProject, onRedraw }) {
   const [text, setText] = useState('')
   const [log, setLog] = useState([])
   const past = useRef([])
   const at = useRef(0)
-  const logRef = useRef(null)
+  const endRef = useRef(null)
 
   useEffect(() => {
-    if (logRef.current) logRef.current.scrollTop = logRef.current.scrollHeight
+    if (log.length) endRef.current.scrollIntoView({ block: 'nearest' })
   }, [log])
 
   function run(line) {
@@ -27,11 +28,11 @@ export default function Prompt({ onOpen, onProject, onClear, onRedraw }) {
     const name = rest.join('_').replace(/[-\s]/g, '_').replace(/\/$|\.(txt|py|pdf)$/, '')
 
     if (cmd === 'help') return HELP
-    if (cmd === 'ls') return [Object.keys(folders).join('   ').replace('resume', 'resume.pdf')]
+    if (cmd === 'ls') return [FILES.join('   ').replace('resume', 'resume.pdf')]
     if (cmd === 'resume') return onOpen('resume'), ['Opened resume.pdf.']
     if (cmd === 'open' || cmd === 'cd' || cmd === 'cat') {
       if (!name) return ['Open what? Try: open projects']
-      const folder = Object.keys(folders).find((f) => f === name || f.split('_')[0] === name)
+      const folder = FILES.find((f) => f === name || f.split('_')[0] === name)
       if (folder) return onOpen(folder), [`Opened ${folder}.`]
       const project = projects.find((p) => p.file === name)
       if (project) return onProject(project.file), [`Opened ${project.title}.`]
@@ -51,7 +52,6 @@ export default function Prompt({ onOpen, onProject, onClear, onRedraw }) {
     at.current = past.current.length
     if (line.toLowerCase() === 'clear') {
       setLog([])
-      onClear()
       return
     }
     const out = run(line)
@@ -68,19 +68,19 @@ export default function Prompt({ onOpen, onProject, onClear, onRedraw }) {
 
   return (
     <form className="prompt" onSubmit={submit}>
-      <div className="log" ref={logRef} role="log" tabIndex={-1} hidden={!log.length}>
+      <p>belinda's computer. Type help for a list of commands.</p>
+      <div className="log" role="log">
         {log.map((l, i) => (
           <div key={i}>{l}</div>
         ))}
       </div>
-      <label>
+      <label ref={endRef}>
         <span aria-hidden="true">&gt;</span>
         <input
           id="command"
           value={text}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={recall}
-          placeholder="type help or click"
           aria-label="Command line. Type help for commands."
           autoComplete="off"
           autoCapitalize="off"

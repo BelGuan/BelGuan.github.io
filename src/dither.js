@@ -1,7 +1,11 @@
-// Two-colour ordered dithering: each pixel is compared with a repeating 4x4
-// grid of thresholds, which turns shades of grey into patterns of dots.
-const DARK = [42, 36, 64]
-const LIGHT = [251, 220, 159]
+// Ordered dithering down to 64 colours: each pixel is nudged by a repeating 4x4
+// grid before rounding, which turns in-between colours into patterns of dots.
+const STEP = 85
+
+// Which part of the wallpaper stays in view when it doesn't fit: across, down.
+// To the right, where the frog and the bunny sit.
+export const PLACE = [0.7, 0.5]
+
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
 
 export function drawDithered(canvas, img, pixelSize) {
@@ -11,20 +15,22 @@ export function drawDithered(canvas, img, pixelSize) {
   canvas.height = h
   const ctx = canvas.getContext('2d', { willReadFrequently: true })
 
-  // Same crop as CSS object-fit: cover
-  const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight)
+  // The same crop as the finished picture (object-fit: cover, at PLACE), so
+  // nothing moves when one fades into the other
+  const { clientWidth: cw, clientHeight: ch } = canvas
+  const scale = Math.max(cw / img.naturalWidth, ch / img.naturalHeight)
   const iw = img.naturalWidth * scale
   const ih = img.naturalHeight * scale
-  ctx.drawImage(img, (w - iw) / 2, (h - ih) / 2, iw, ih)
+  ctx.setTransform(w / cw, 0, 0, h / ch, 0, 0)
+  ctx.drawImage(img, (cw - iw) * PLACE[0], (ch - ih) * PLACE[1], iw, ih)
 
   const image = ctx.getImageData(0, 0, w, h)
   const d = image.data
   for (let i = 0; i < d.length; i += 4) {
     const x = (i / 4) % w
     const y = Math.floor(i / 4 / w)
-    const brightness = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]
-    const threshold = ((BAYER[(y % 4) * 4 + (x % 4)] + 0.5) / 16) * 200 + 28
-    d.set(brightness > threshold ? LIGHT : DARK, i)
+    const nudge = (BAYER[(y % 4) * 4 + (x % 4)] + 0.5) / 16 - 0.5
+    for (let c = i; c < i + 3; c++) d[c] = Math.round(d[c] / STEP + nudge) * STEP
   }
   ctx.putImageData(image, 0, 0)
 }

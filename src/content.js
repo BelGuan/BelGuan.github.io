@@ -10,19 +10,7 @@ export const me = {
 }
 
 // To use your own drawing: put it in public/, then change this path.
-export const wallpaper = '/wallpaper.svg'
-
-// Your cut-out photos. Save each as a PNG with a see-through background in
-// public/desk/, then write its path here, e.g. '/desk/computer.png'.
-// Anything left as null shows a plain paper stand-in.
-export const cutouts = {
-  computer: '/desk/computer.webp',
-  about_me: '/desk/about_me.webp',
-  experience: '/desk/experience.webp',
-  projects: '/desk/projects.webp',
-  sketchbook: '/desk/sketchbook.webp',
-  resume: '/desk/resume.webp',
-}
+export const wallpaper = '/desktop/meadow.png'
 
 // Where the glass is on the computer picture, in %: left, top, width, height.
 // The glass itself is see-through, so the drawing shows from behind it.

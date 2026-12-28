@@ -1,3 +1,5 @@
+import Icon from './Icon.jsx'
+import Prompt from './Prompt.jsx'
 import { about, credits, education, me, projects, roles, sketches } from './content.js'
 
 const Text = ({ children }) =>
@@ -70,7 +72,7 @@ function Projects({ selected, onSelect }) {
         {projects.map((x) => (
           <li key={x.file}>
             <button aria-pressed={x === p} onClick={() => onSelect(x.file)}>
-              {x.file}
+              <Icon name="projects" size={16} /> {x.file}
             </button>
           </li>
         ))}
@@ -162,9 +164,12 @@ export const hidden = {
 }
 
 export const folders = {
-  about_me: { title: 'about_me.txt', label: 'About me', View: About },
-  experience: { title: 'experience.py', label: 'Experience', View: Experience },
-  projects: { title: 'projects', label: 'Projects', View: Projects },
-  sketchbook: { title: 'sketchbook', label: 'Sketchbook', View: Sketchbook },
-  resume: { title: 'resume.pdf', label: 'Résumé', View: Resume },
+  about_me: { title: 'about_me.txt', View: About },
+  experience: { title: 'experience.py', View: Experience },
+  projects: { title: 'projects', View: Projects },
+  sketchbook: { title: 'sketchbook', View: Sketchbook },
+  resume: { title: 'resume.pdf', View: Resume },
+  prompt: { title: 'command line', View: Prompt },
 }
+
+export const label = (name) => ({ resume: 'resume.pdf', prompt: 'command line' }[name] ?? name)

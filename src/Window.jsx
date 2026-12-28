@@ -1,15 +1,32 @@
 import { useEffect, useRef, useState } from 'react'
+import Icon from './Icon.jsx'
 
-export default function Window({ title, slot, z, onClose, onFocus, children }) {
+const SIGNS = {
+  minimise: 'M1 7h6v2H1z',
+  maximise: 'M0 0h9v9H0zM1 2v6h7V2z',
+  restore: 'M2 0h7v6H7v3H0V3h2zM3 1v2h4v2h1V1zM1 4v4h5V4z',
+  close: 'M0 1h2v1h1v1h2V2h1V1h2v1H7v1H6v1H5v1h1v1h1v1h1v1H6V7H5V6H3v1H2v1H0V7h1V6h1V5h1V4H2V3H1V2H0z',
+}
+const Sign = ({ name }) => (
+  <svg viewBox="0 0 9 9" width="13" height="13" shapeRendering="crispEdges" aria-hidden="true">
+    <path fill="currentColor" fillRule="evenodd" d={SIGNS[name]} />
+  </svg>
+)
+
+export default function Window({ name, title, slot, z, active, small, onClose, onMinimise, onFocus, children }) {
   const ref = useRef(null)
   const grab = useRef(null)
   const [pos, setPos] = useState(null) // null until dragged, so CSS places it
+  const [full, setFull] = useState(false)
 
-  // Keyboard and screen reader users land in the window they just opened.
-  useEffect(() => ref.current.focus({ preventScroll: true }), [])
+  // Keyboard and screen reader users land in the window that comes to the front.
+  useEffect(() => {
+    const box = ref.current
+    if (active && !box.contains(document.activeElement)) (box.querySelector('input') ?? box).focus({ preventScroll: true })
+  }, [active])
 
   function startDrag(e) {
-    if (e.button !== 0 || e.target.closest('button')) return
+    if (full || e.button !== 0 || e.target.closest('button')) return
     const box = ref.current
     grab.current = { dx: e.clientX - box.offsetLeft, dy: e.clientY - box.offsetTop }
     e.currentTarget.setPointerCapture(e.pointerId)
@@ -31,8 +48,9 @@ export default function Window({ title, slot, z, onClose, onFocus, children }) {
   return (
     <section
       ref={ref}
-      className={`window slot-${slot}`}
-      style={{ ...pos, zIndex: z }}
+      className={`window slot-${slot} window-${name}${active ? ' active' : ''}${full ? ' full' : ''}`}
+      style={{ ...(full ? null : pos), zIndex: z }}
+      hidden={small}
       role="dialog"
       aria-label={title}
       tabIndex={-1}
@@ -44,13 +62,16 @@ export default function Window({ title, slot, z, onClose, onFocus, children }) {
         onPointerMove={drag}
         onPointerUp={stopDrag}
         onPointerCancel={stopDrag}
+        onDoubleClick={(e) => e.target.closest('button') || setFull(!full)}
       >
+        <Icon name={name} size={16} />
         <h2>{title}</h2>
-        <button onClick={onClose} aria-label={`Close ${title}`}>
-          <svg viewBox="0 0 7 7" width="14" height="14" shapeRendering="crispEdges" aria-hidden="true">
-            <path fill="currentColor" d="M0 0h1v1H0zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3zM4 4h1v1H4zM5 5h1v1H5zM6 6h1v1H6zM6 0h1v1H6zM5 1h1v1H5zM4 2h1v1H4zM2 4h1v1H2zM1 5h1v1H1zM0 6h1v1H0z" />
-          </svg>
-        </button>
+        {/* Stops the press from also bringing the window forward */}
+        <div className="signs" onPointerDown={(e) => e.stopPropagation()} onFocus={(e) => e.stopPropagation()}>
+          <button onClick={onMinimise} aria-label={`Minimise ${title}`}><Sign name="minimise" /></button>
+          <button className="grow" onClick={() => setFull(!full)} aria-label={`${full ? 'Restore' : 'Maximise'} ${title}`}><Sign name={full ? 'restore' : 'maximise'} /></button>
+          <button onClick={onClose} aria-label={`Close ${title}`}><Sign name="close" /></button>
+        </div>
       </header>
       <div className="window-body" tabIndex={0} role="group" aria-label={`${title} contents`}>
         {children}

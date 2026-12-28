@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { wallpaper } from './content.js'
-import { drawDithered } from './dither.js'
+import { drawDithered, PLACE } from './dither.js'
 
-// The reveal: you arrive on chunky two-colour pixels, they get finer, then
+// The reveal: you arrive on chunky pixels in few colours, they get finer, then
 // they fade away to show the full-colour original. Any click or key skips it.
 const PIXEL_SIZES = [12, 7, 4, 2]
 const STEP_MS = 330
@@ -44,7 +44,7 @@ export default function Wallpaper({ replay }) {
 
   return (
     <div className={`wallpaper ${phase}`} aria-hidden="true">
-      <img ref={imgRef} src={wallpaper} alt="" onLoad={() => setLoaded(true)} />
+      <img ref={imgRef} src={wallpaper} style={{ objectPosition: PLACE.map((n) => `${n * 100}%`).join(' ') }} alt="" onLoad={() => setLoaded(true)} />
       <canvas ref={canvasRef} />
     </div>
   )
