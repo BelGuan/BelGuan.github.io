@@ -63,16 +63,10 @@ function Computer({ start, onLeave }) {
               <li key={name}>
                 <button ref={(el) => (icons.current[name] = el)} onClick={() => show(name)}>
                   <Cutout name={name} />
-                  <span>{name}</span>
+                  <span>{name === 'resume' ? 'resume.pdf' : name}</span>
                 </button>
               </li>
             ))}
-            <li>
-              <a href={me.resume} target="_blank" rel="noreferrer">
-                <Cutout name="resume" />
-                <span>resume.pdf</span>
-              </a>
-            </li>
           </ul>
 
           {Object.entries({ ...folders, ...hidden }).map(([name, { title, View }], slot) =>

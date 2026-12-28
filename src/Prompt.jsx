@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { me, projects } from './content.js'
+import { projects } from './content.js'
 import { folders } from './folders.jsx'
 
 const HELP = [
@@ -27,11 +27,8 @@ export default function Prompt({ onOpen, onProject, onClear, onRedraw }) {
     const name = rest.join('_').replace(/[-\s]/g, '_').replace(/\/$|\.(txt|py|pdf)$/, '')
 
     if (cmd === 'help') return HELP
-    if (cmd === 'ls') return [[...Object.keys(folders), 'resume.pdf'].join('   ')]
-    if (cmd === 'resume' || (cmd === 'open' && name === 'resume')) {
-      window.open(me.resume, '_blank', 'noopener')
-      return ['Opening résumé in a new tab.']
-    }
+    if (cmd === 'ls') return [Object.keys(folders).join('   ').replace('resume', 'resume.pdf')]
+    if (cmd === 'resume') return onOpen('resume'), ['Opened resume.pdf.']
     if (cmd === 'open' || cmd === 'cd' || cmd === 'cat') {
       if (!name) return ['Open what? Try: open projects']
       const folder = Object.keys(folders).find((f) => f === name || f.split('_')[0] === name)

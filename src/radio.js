@@ -4,7 +4,7 @@ import { isMuted } from './sound.js'
 
 // The cassette radio. One player for the whole site, so the music carries on
 // when you go into the computer. Songs only download once it is switched on.
-const VOLUME = 0.3
+const VOLUME = 0.5
 const FADE_MS = 900
 
 const audio = new Audio()

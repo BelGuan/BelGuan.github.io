@@ -3,10 +3,14 @@ import { rollChair } from './sound.js'
 
 const MAX = 3
 
-// Scroll, pinch or press + and - to pull your chair up to the desk. The spot
-// under the pointer stays put. Drag to look around. Zoomed all the way out,
-// everything returns to where it started.
-export function useZoom(viewRef, onFirstZoom) {
+// How far back the chair starts, where the picture is big enough to allow it.
+// 1 is the room filling the window's width.
+const HOME = 0.78
+const FURTHEST = 0.7 // and how far back it can roll
+
+// Scroll, pinch or press + and - to roll your chair closer or further back, and
+// 0 to return. The spot under the pointer stays put. Drag to look around.
+export function useZoom(viewRef) {
   useEffect(() => {
     const view = viewRef.current
     const room = view.querySelector('.room')
@@ -19,15 +23,26 @@ export function useZoom(viewRef, onFirstZoom) {
     let dragged = false
     let start = null
 
-    // The room always covers the window
+    // The picture may be wider than the room, and always covers the window
+    const picture = room.querySelector('.backdrop')
+    const furthest = () => Math.min(1, Math.max(FURTHEST, view.clientWidth / picture.offsetWidth, view.clientHeight / picture.offsetHeight))
     const keepInside = () => {
       const w = view.clientWidth
       const h = view.clientHeight
-      const left = (w - room.offsetWidth) / 2
-      const top = h - room.offsetHeight
-      goal.x = Math.max(w - (left + room.offsetWidth) * goal.z, Math.min(-left * goal.z, goal.x))
-      goal.y = Math.max(h - (top + room.offsetHeight) * goal.z, Math.min(-top * goal.z, goal.y))
+      goal.z = Math.max(furthest(), goal.z)
+      const left = (w - room.offsetWidth) / 2 + picture.offsetLeft
+      const top = room.offsetTop
+      goal.x = Math.max(w - (left + picture.offsetWidth) * goal.z, Math.min(-left * goal.z, goal.x))
+      goal.y = Math.max(h - (top + picture.offsetHeight) * goal.z, Math.min(-top * goal.z, goal.y))
     }
+    const goHome = () => {
+      goal.z = Math.max(furthest(), HOME)
+      goal.x = (view.clientWidth * (1 - goal.z)) / 2
+      goal.y = view.clientHeight * (1 - goal.z)
+      keepInside()
+    }
+    const show = () => (view.style.transform = now.z === 1 && !now.x && !now.y ? '' : `translate(${now.x}px, ${now.y}px) scale(${now.z})`)
+    let moved = false
 
     const tick = (time) => {
       const dt = Math.min(0.05, (time - last) / 1000 || 0.016)
@@ -37,11 +52,12 @@ export function useZoom(viewRef, onFirstZoom) {
       for (const k of ['z', 'x', 'y']) now[k] += (goal[k] - now[k]) * ease
       const done = Math.abs(goal.z - now.z) < 0.001 && Math.hypot(goal.x - now.x, goal.y - now.y) < 0.3
       if (done) Object.assign(now, goal)
-      view.style.transform = now.z === 1 && !now.x && !now.y ? '' : `translate(${now.x}px, ${now.y}px) scale(${now.z})`
+      show()
       rollChair(done ? 0 : Math.min(1, Math.abs(now.z - before) / before / dt / 1.6))
       frame = done ? 0 : requestAnimationFrame(tick)
     }
     const move = () => {
+      moved = true
       keepInside()
       if (frame) return
       last = performance.now()
@@ -49,12 +65,11 @@ export function useZoom(viewRef, onFirstZoom) {
     }
 
     const zoomBy = (factor, px, py) => {
-      const z = Math.max(1, Math.min(MAX, goal.z * factor))
+      const z = Math.max(furthest(), Math.min(MAX, goal.z * factor))
       goal.x = px - ((px - goal.x) * z) / goal.z
       goal.y = py - ((py - goal.y) * z) / goal.z
       goal.z = z
       if (z === 1) goal.x = goal.y = 0
-      if (z > 1.05) onFirstZoom()
       move()
     }
 
@@ -67,7 +82,8 @@ export function useZoom(viewRef, onFirstZoom) {
 
     const onKey = (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return
-      const step = { '+': 1.3, '=': 1.3, '-': 1 / 1.3, 0: 0.01 }[e.key]
+      if (e.key === '0') return goHome(), move()
+      const step = { '+': 1.3, '=': 1.3, '-': 1 / 1.3 }[e.key]
       if (!step) return
       const r = view.querySelector('.at-computer').getBoundingClientRect()
       zoomBy(step, r.left + r.width / 2, r.top + r.height / 2)
@@ -113,6 +129,15 @@ export function useZoom(viewRef, onFirstZoom) {
       dragged = false
     }
 
+    // Until you roll the chair yourself, a new window size starts afresh
+    const onResize = () => {
+      if (moved) return move()
+      goHome()
+      Object.assign(now, goal)
+      show()
+    }
+    onResize()
+
     view.addEventListener('wheel', onWheel, { passive: false })
     view.addEventListener('pointerdown', onDown)
     view.addEventListener('click', onClick, true)
@@ -120,7 +145,7 @@ export function useZoom(viewRef, onFirstZoom) {
     addEventListener('pointerup', onUp)
     addEventListener('pointercancel', onUp)
     addEventListener('keydown', onKey)
-    addEventListener('resize', move)
+    addEventListener('resize', onResize)
     return () => {
       cancelAnimationFrame(frame)
       rollChair(0)
@@ -131,7 +156,7 @@ export function useZoom(viewRef, onFirstZoom) {
       removeEventListener('pointerup', onUp)
       removeEventListener('pointercancel', onUp)
       removeEventListener('keydown', onKey)
-      removeEventListener('resize', move)
+      removeEventListener('resize', onResize)
     }
   }, [])
 }

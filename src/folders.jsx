@@ -125,10 +125,20 @@ function Sketchbook() {
   )
 }
 
+// The PDF opens in here, so reading it never takes anyone off the site.
+function Resume() {
+  return (
+    <div className="resume">
+      <iframe src={`${me.resume}#navpanes=0&view=FitH`} title="Résumé" />
+      <a href={me.resume} download>Download the PDF</a>
+    </div>
+  )
+}
+
 function Credits() {
   return (
     <div className="note credits">
-      <p>The things on my desk are real photos, shared by people who let others reuse them. Thank you!</p>
+      <p>The things in my room are made from real photos, shared by people who let others reuse them. Thank you! The songs on the radio were written for this site.</p>
       <ul>
         {credits.map((c) => (
           <li key={c.source}>
@@ -156,4 +166,5 @@ export const folders = {
   experience: { title: 'experience.py', label: 'Experience', View: Experience },
   projects: { title: 'projects', label: 'Projects', View: Projects },
   sketchbook: { title: 'sketchbook', label: 'Sketchbook', View: Sketchbook },
+  resume: { title: 'resume.pdf', label: 'Résumé', View: Resume },
 }

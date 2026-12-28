@@ -12,7 +12,10 @@
 .room {
   --ratio: calc(4420 / 4560);
   position: absolute;
-  bottom: 0;
+  /* On wide windows the top is cut off. Let a sliver of desk go instead, so
+     the clock and the radio on the shelf stay in view. */
+  --tall: max(100vw / var(--ratio), 100dvh);
+  bottom: max(100dvh - var(--tall), var(--tall) * -0.025);
   left: 50%;
   width: max(100vw, 100dvh * var(--ratio));
   aspect-ratio: var(--ratio);
@@ -25,14 +28,13 @@
 .thing { position: absolute; left: var(--wide-x); top: var(--wide-y); width: var(--wide-w); text-decoration: none; }
 .photo, .photo img { display: block; width: 100%; }
 .photo { position: relative; }
-.thing:focus-visible, .cameras:focus-visible { outline: 3px solid #fffaf1; outline-offset: 4px; }
+.thing:focus-visible { outline: 3px solid #fffaf1; outline-offset: 4px; }
 .tiny-screen { position: absolute; overflow: hidden; container-type: size; background: var(--ink); }
 .tiny-screen canvas { position: absolute; left: 0; top: 0; image-rendering: pixelated; }
 .tiny-files { position: absolute; inset: 12cqh 9cqw auto; display: flex; justify-content: space-between; }
 .tiny-files svg { width: 12cqw; }
 .tiny-hint { position: absolute; left: 50%; bottom: 13cqh; translate: -50% 0; padding: 1cqh 4cqw; font: 14.5cqw/1.1 var(--pixel); white-space: nowrap; background: var(--paper); color: var(--ink); }
 .at-computer:hover .tiny-hint, .at-computer:focus-visible .tiny-hint { background: var(--red, #c8463c); color: var(--paper); }
-.cameras { position: absolute; left: 25%; top: 44.5%; width: 48%; height: 8.6%; cursor: pointer; }
 
 
 /* The lamp hangs from above the photo */
@@ -40,27 +42,35 @@
 
 .desk > header { position: absolute; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 16px clamp(14px, 3vw, 40px); pointer-events: none; }
 .desk > header > * { pointer-events: auto; }
-.desk h1 { font: 34px/1 var(--pixel); padding: 5px 12px 6px; background: var(--paper); rotate: -1deg; box-shadow: 0 2px 6px #1a101066; }
-.desk nav { display: flex; gap: 8px; }
-.desk nav a, .desk > footer button { display: inline-flex; align-items: center; min-height: 36px; padding: 0 10px; background: var(--paper); color: var(--ink); font-size: 15px; text-decoration: none; }
-.desk nav a:hover, .desk > footer button:hover { background: var(--ink); color: var(--paper); }
+.desk { --cream: #ffe9c4; --plum: #2b1838; --edge: 2px 0 var(--plum), -2px 0 var(--plum), 0 2px var(--plum), 0 -2px var(--plum), 2px 2px var(--plum), -2px 2px var(--plum), 2px -2px var(--plum), -2px -2px var(--plum); }
+/* Words float over the room like the title and menu of an old game */
+.desk h1, .desk nav a, .desk > footer button { font-family: var(--pixel); color: var(--cream); text-shadow: var(--edge), 0 4px var(--plum); }
+.desk h1 { font-size: 46px; line-height: 1; font-weight: 400; letter-spacing: 0.01em; }
+.desk nav { display: flex; gap: 10px; }
+.desk nav a, .desk > footer button { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 8px; font-size: 25px; line-height: 1; text-decoration: none; }
+.desk > footer svg { width: 22px; fill: var(--cream); overflow: visible; filter: drop-shadow(2px 0 var(--plum)) drop-shadow(-2px 0 var(--plum)) drop-shadow(0 2px var(--plum)) drop-shadow(0 -2px var(--plum)); }
+.desk :is(nav a, footer button) { position: relative; }
+.desk :is(nav a, footer button):is(:hover, :focus-visible) { color: #ffb14e; translate: 0 -2px; }
+.desk :is(nav a, footer button):is(:hover, :focus-visible) svg { fill: #ffb14e; }
 .desk > footer { position: absolute; right: clamp(14px, 3vw, 40px); bottom: 12px; display: flex; gap: 8px; }
-.hint { position: absolute; left: clamp(14px, 3vw, 40px); bottom: 12px; padding: 5px 10px; background: var(--paper); font: 19px/1.1 var(--pixel); rotate: -1deg; box-shadow: 0 2px 6px #1a101066; pointer-events: none; }
-.hint .touch { display: none; }
-@media (hover: none) and (max-width: 1100px) { .hint .touch { display: inline; } .hint .mouse { display: none; } }
-.desk > footer button { min-height: 30px; font-size: 13px; }
-.zooming > header, .zooming > footer, .zooming > .hint, .zooming :is(.tiny-hint, .tiny-files) { visibility: hidden; }
-.flash { position: absolute; inset: 0; background: #fff; pointer-events: none; animation: flash 0.5s ease-out forwards; }
-@keyframes flash { from { opacity: 0.95; } to { opacity: 0; } }
+.desk > footer button { font-size: 23px; }
+.zooming > header, .zooming > footer, .zooming :is(.tiny-hint, .tiny-files) { visibility: hidden; }
 
 /* Desktop icons use the same objects, cut out on their own */
 .cutout { display: block; width: 100%; filter: drop-shadow(1px 2px 0 #2a244038); }
 .cutout > * { display: block; width: 100%; height: auto; }
 
-/* Stop-motion wobble: three held poses, no smooth in-between */
+/* Stop-motion wobble: three held poses, no smooth in-between. Only things that
+   do something when clicked may move. */
 @media (hover: hover) {
-  .thing:not(.at-computer):hover .photo, .icons :is(button, a):hover .cutout { animation: wobble 0.6s steps(1) infinite; }
+  :is(button, a).thing:not(.at-computer):hover .photo, .icons :is(button, a):hover .cutout { animation: wobble 0.6s steps(1) infinite; }
 }
+@media (hover: hover) { .at-computer:hover { animation: nudge 0.6s steps(1) infinite; } }
+@keyframes nudge {
+  0% { transform: translateY(-0.8%); }
+  50% { transform: none; }
+}
+.still { pointer-events: none; }
 .hop { animation: wobble 0.45s steps(1); }
 @keyframes wobble {
   0% { transform: rotate(-1.6deg) translateY(-1%); }
@@ -72,28 +82,140 @@
 @media (max-aspect-ratio: 3/4) {
   .room { --ratio: calc(3140 / 4560); }
   .thing { left: var(--tall-x); top: var(--tall-y); width: var(--tall-w); }
-  .cameras { left: 8%; width: 68%; }
 }
 @media (max-width: 700px) {
-  .hint { bottom: 52px; }
   .desk > header { padding: 10px 10px 0 14px; }
-  .desk h1 { font-size: 24px; padding: 4px 8px 5px; white-space: nowrap; }
+  .desk h1 { font-size: 31px; white-space: nowrap; }
   .desk nav { gap: 4px; }
-  .desk nav a { padding: 0 7px; font-size: 14px; }
+  .desk nav a { padding: 0 4px; font-size: 21px; }
+  .desk > footer button { font-size: 21px; }
 }
-@media (prefers-reduced-motion: reduce) { .photo, .cutout, .flash { animation: none !important; } .flash { display: none; } }
+@media (prefers-reduced-motion: reduce) { .photo, .cutout, .at-computer { animation: none !important; } }
 
 /* Radio. The dial lights up while it plays. */
-.at-radio .dial { position: absolute; left: 49.7%; top: 20.5%; width: 41.5%; height: 12.8%; background: radial-gradient(circle at 25% 60%, #ffd98a, #ff9d3c99 45%, #ff8a2a55); mix-blend-mode: screen; opacity: 0; transition: opacity 0.6s; }
+.at-radio .dial { position: absolute; left: 49.6%; top: 20.9%; width: 41.5%; height: 13%; background: radial-gradient(circle at 25% 60%, #ffd98a, #ff9d3c99 45%, #ff8a2a55); mix-blend-mode: screen; opacity: 0; transition: opacity 0.6s; }
 .at-radio .dial.on { opacity: 0.9; box-shadow: 0 0 14px #ffab4d88; }
-.at-radio .tag { position: absolute; left: 50%; top: 50%; translate: -50% -50%; padding: 3px 8px; background: var(--paper); color: var(--ink); font: 17px/1.1 var(--pixel); white-space: nowrap; opacity: 0; transition: opacity 0.15s; }
-.at-radio:hover .tag, .at-radio:focus-visible .tag { opacity: 1; }
 .now-playing { display: flex; align-items: center; gap: 10px; font: 19px/1.1 var(--pixel); }
 .now-playing button { text-decoration: underline; text-underline-offset: 3px; }
 .now-playing button:hover { color: var(--coral); }
-.desk > .now-playing { position: absolute; left: clamp(14px, 3vw, 40px); bottom: 12px; padding: 7px 12px; background: var(--paper); box-shadow: 0 2px 6px #1a101066; }
-.zooming > .now-playing { visibility: hidden; }
-@media (max-width: 700px) { .desk > .now-playing { bottom: 52px; } }
+/* The music: same small words as the corner across from it */
+.mini-player { position: absolute; left: clamp(14px, 3vw, 40px); bottom: 6px; display: flex; align-items: center; min-height: 32px; color: var(--cream); font: 18px/1 var(--pixel); white-space: nowrap; text-shadow: 0 1px 3px #1a0d22; }
+.mini-player .song { margin: 0 8px 0 10px; }
+.mini-player button { min-height: 32px; padding: 0 8px; opacity: 0.75; }
+.mini-player button:is(:hover, :focus-visible) { opacity: 1; color: #ffb14e; }
+.bars { display: flex; align-items: flex-end; gap: 2px; height: 18px; }
+.bars i { width: 3px; height: 100%; background: linear-gradient(#ff8a4c 35%, #ffc46b 35%); box-shadow: 0 1px 3px #1a0d2288; animation: bars 0.7s steps(5) infinite alternate; }
+@keyframes bars { from { clip-path: inset(82% 0 0); } to { clip-path: inset(0); } }
+@media (prefers-reduced-motion: reduce) { .bars i { animation: none; clip-path: inset(40% 0 0); } }
+.zooming > .mini-player { visibility: hidden; }
+/* The photo room's corner words are bigger, so there it lines up differently */
+.desk:not(.low-poly) > .mini-player { bottom: 14px; }
+@media (max-width: 700px) { .desk:not(.low-poly) > .mini-player { bottom: 52px; } }
 .chin { gap: 12px; white-space: nowrap; }
 .chin .now-playing span { overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 480px) { .chin { font-size: 19px; } .chin .now-playing { font-size: 17px; gap: 8px; } }
+
+/* Clock */
+.hands { position: absolute; inset: 0; width: 100%; height: 100%; fill: #17110d; pointer-events: none; }
+.hands .hand { filter: drop-shadow(5px 7px 3px #2a180a66); }
+.hands .second { fill: #8f2f22; }
+
+/* Low poly room: small pictures shown as crisp squares, like an old console */
+.low-poly :is(.backdrop, .photo img) { image-rendering: pixelated; }
+.low-poly :is(.tiny-hint, .tiny-files) { display: none; }
+.low-poly .at-lamp::before { left: 48.9%; width: 2.2%; background: #3a2a22; }
+.low-poly .at-computer:hover .photo { filter: brightness(1.08); }
+.low-poly .hands .hand { filter: none; }
+.low-poly .hands { shape-rendering: crispEdges; }
+/* The cat nods along while the radio plays */
+.low-poly.music .at-cat .photo { transform-origin: 50% 100%; animation: nod var(--nod, 1.4s) steps(1) infinite; }
+@keyframes nod {
+  0%, 100% { transform: none; }
+  50% { transform: rotate(-2deg) scaleY(0.975); }
+}
+@media (prefers-reduced-motion: reduce) { .low-poly.music .at-cat .photo { animation: none; } }
+
+/* The wide low poly picture carries on past both sides of the room, so you can
+   roll back and see it all. art-styles/ps1-export.js draws it from -1251 to 3903
+   of the room's 2652. */
+.low-poly :is(.backdrop, .glow) { left: calc(-1251 / 2652 * 100%); width: calc(5154 / 2652 * 100%); max-width: none; }
+/* Evening air: a haze of light around each lamp, and dusk in the corners */
+.low-poly :is(.glow, .dusk) { position: absolute; pointer-events: none; opacity: 0; transition: opacity 0.6s; }
+.low-poly.evening :is(.glow, .dusk) { opacity: 1; }
+.glow {
+  top: 0; height: 100%; mix-blend-mode: screen;
+  background:
+    radial-gradient(circle at 30.9% 60%, #ff9a3c58, #ff7a2a2a 9%, transparent 24%),
+    radial-gradient(ellipse 22% 9% at 46% 56%, #ffb45a38, transparent),
+    radial-gradient(circle at 84.6% 90%, #ff8a3c66, #ff6a2a22 6%, transparent 15%),
+    radial-gradient(circle at 10% 87%, #6a6cff4d, transparent 13%),
+    radial-gradient(ellipse 9% 6% at 52.6% 38%, #ff9a6c33, transparent);
+}
+.dusk { inset: 0; mix-blend-mode: multiply; background: radial-gradient(ellipse 78% 82% at 45% 62%, #fff 45%, #a58fd0 80%, #6b559f); }
+.zooming .dusk { visibility: hidden; }
+@media (max-aspect-ratio: 3/4) {
+  .low-poly :is(.backdrop, .glow) { left: 0; width: 100%; }
+  .glow { background: radial-gradient(circle at 51% 16%, #ff9a3c58, #ff7a2a2a 24%, transparent 60%), radial-gradient(ellipse 60% 10% at 40% 56%, #ffb45a38, transparent), radial-gradient(ellipse 25% 6% at 50.8% 38%, #ff9a6c33, transparent); }
+}
+
+/* What can be clicked: a twinkle on everything, and a hinting post-it by the lamp and the radio */
+.room { container-type: size; --note: 1.75cqw; }
+.at-lamp .postit { font-size: calc(var(--note) * 1.15); }
+.postit { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 3em; height: 2.9em; background: linear-gradient(#e0bb48 14%, #f0cf5a 14%); color: #4a3a30; font: var(--note)/0.85 var(--pixel); white-space: nowrap; box-shadow: 0.1em 0.18em 0 #1a101055; }
+.at-radio .postit { left: 74%; top: 86%; rotate: 3deg; }
+.at-lamp .postit { left: 88%; top: 112%; rotate: -4deg; background: linear-gradient(#d98d8c 14%, #eba1a0 14%); }
+.evening .at-radio .postit { background: linear-gradient(#c98a2e 14%, #dba23c 14%); }
+.evening .at-lamp .postit { background: linear-gradient(#cf6f5f 14%, #e5877a 14%); }
+.twinkle { position: absolute; right: -0.6cqw; top: -0.6cqw; width: 2.1cqw; pointer-events: none; opacity: 0; animation: twinkle 9s steps(1) infinite; }
+.at-lamp .twinkle { right: 12%; top: 22%; }
+.at-computer .twinkle { right: 4%; top: 3%; }
+@keyframes twinkle {
+  0% { opacity: 1; scale: 0.45; }
+  3% { scale: 1; }
+  9% { scale: 0.7; rotate: 45deg; }
+  12% { scale: 1; rotate: 0deg; }
+  17% { scale: 0.45; }
+  20%, 100% { opacity: 0; }
+}
+.zooming .twinkle { visibility: hidden; }
+@media (max-aspect-ratio: 3/4) { .room { --note: 2.45cqw; } .twinkle { width: 4cqw; right: -1cqw; top: -1cqw; } }
+@media (prefers-reduced-motion: reduce) { .twinkle { animation: none; opacity: 0.9; scale: 0.7; } }
+
+
+/* Sound and credits: small and faint, like something scratched into the desk */
+.low-poly > footer { gap: 2px; bottom: 6px; }
+.low-poly > footer button { min-height: 32px; font-size: 18px; text-shadow: 0 1px 3px #1a0d22; opacity: 0.75; }
+.low-poly > footer svg { width: 15px; filter: none; }
+.low-poly > footer button:is(:hover, :focus-visible) { opacity: 1; }
+/* On a phone the corner says less, so the music fits on the same line */
+@media (max-width: 540px) {
+  .low-poly > .mini-player, .low-poly > footer button { font-size: 16px; }
+  .low-poly > .mini-player .song { margin: 0 4px 0 8px; }
+  .low-poly > .mini-player button, .low-poly > footer button { padding: 0 6px; }
+  .low-poly > footer { gap: 0; }
+  .low-poly > .mini-player ~ footer .wordy { display: none; }
+}
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* A link book, taken off the shelf: closed, then flipped open in a few held poses */
+.link-book.taken .photo { visibility: hidden; }
+.reading { position: absolute; inset: 0; background: #1a0d2266; animation: dim 0.3s; }
+@keyframes dim { from { opacity: 0; } }
+.open-book {
+  --w: clamp(132px, 15vw, 190px); --h: calc(var(--w) * 1.36);
+  position: absolute; width: var(--w); height: var(--h); perspective: 900px;
+  left: clamp(var(--w) + 16px, var(--x), 100vw - var(--w) - 16px);
+  top: clamp(16px, var(--y) - var(--h) / 2, 100dvh - var(--h) - 16px);
+  color: #4a3a30; font: 23px/1.05 var(--pixel);
+  animation: take 0.35s steps(5) backwards;
+}
+@keyframes take { from { scale: 0.3; translate: -50% 0; } }
+.leaf, .open-book .front { position: absolute; inset: 0; border: 7px solid var(--cover); }
+.leaf { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 12px; text-align: center; background: repeating-linear-gradient(#0000 0 21px, #c9a97833 21px 23px), #f3e2bd; }
+.leaf.right { border-left: 0; box-shadow: inset 12px 0 14px -8px #7a573866, 5px 7px 0 #1a0d2255; }
+.leaf.left { border-right: 0; font-size: 34px; box-shadow: inset -12px 0 14px -8px #7a573866; transform: rotateY(180deg); }
+.leaf a { color: #a03c33; font-size: 19px; overflow-wrap: anywhere; }
+.flap { position: absolute; inset: 0; transform-origin: 0 50%; transform-style: preserve-3d; transform: rotateY(-180deg); animation: flip 0.5s 0.35s steps(7) backwards; }
+@keyframes flip { from { transform: rotateY(0deg); } }
+.flap > * { backface-visibility: hidden; }
+.open-book .front { display: grid; place-items: center; background: var(--cover); color: #ffedc4; font-size: 34px; box-shadow: inset 0 0 0 3px #f0cf8a; }

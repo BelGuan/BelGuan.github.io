@@ -418,6 +418,24 @@ export const credits = [
     changes: 'two moments cut out, muffled',
   },
   {
+    what: 'Alarm clock',
+    title: 'Vintage alarm clock on old book',
+    by: 'Ales Krivec',
+    source: 'https://unsplash.com/photos/ZMZHcvIVgbg',
+    licence: 'Unsplash License',
+    licenceUrl: 'https://unsplash.com/license',
+    changes: 'cut out, hands replaced with moving ones, relit',
+  },
+  {
+    what: 'Books on the shelves',
+    title: 'A shelf of various vintage books',
+    by: 'Artur Opala',
+    source: 'https://unsplash.com/photos/YX6J7hsYvXQ',
+    licence: 'Unsplash License',
+    licenceUrl: 'https://unsplash.com/license',
+    changes: 'spines cut out and rearranged, recoloured',
+  },
+  {
     what: 'Cassette radio',
     title: 'Vintage radio cassette recorder on shelf',
     by: 'Anmol Arora',
@@ -425,51 +443,6 @@ export const credits = [
     licence: 'Unsplash License',
     licenceUrl: 'https://unsplash.com/license',
     changes: 'cut out, recoloured, relit',
-  },
-  {
-    what: 'Radio music',
-    title: 'Busted Jazz',
-    by: 'HoliznaCC0',
-    source: 'https://freemusicarchive.org/music/holiznacc0/lo-fi-and-chill/busted-jazz/',
-    licence: 'CC0',
-    licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
-    changes: 'none',
-  },
-  {
-    what: 'Radio music',
-    title: 'Morning Coffee',
-    by: 'HoliznaCC0',
-    source: 'https://freemusicarchive.org/music/holiznacc0/lo-fi-and-chill/morning-coffee/',
-    licence: 'CC0',
-    licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
-    changes: 'none',
-  },
-  {
-    what: 'Radio music',
-    title: 'Autumn',
-    by: 'HoliznaCC0',
-    source: 'https://freemusicarchive.org/music/holiznacc0/lo-fi-and-chill/autumn/',
-    licence: 'CC0',
-    licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
-    changes: 'none',
-  },
-  {
-    what: 'Radio music',
-    title: 'Vintage',
-    by: 'HoliznaCC0',
-    source: 'https://freemusicarchive.org/music/holiznacc0/lo-fi-and-chill/vintagemp3/',
-    licence: 'CC0',
-    licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
-    changes: 'none',
-  },
-  {
-    what: 'Radio music',
-    title: 'A Little Shade',
-    by: 'HoliznaCC0',
-    source: 'https://freemusicarchive.org/music/holiznacc0/lo-fi-and-chill/a-little-shade/',
-    licence: 'CC0',
-    licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
-    changes: 'none',
   },
 ]
 
@@ -552,11 +525,12 @@ export const projects = [
 // Add drawings like: { src: '/drawings/fox.jpg', title: 'Fox', year: 2025 }
 export const sketches = []
 
-// What the radio plays, in order. Put more .mp3 files in public/music.
+// What the radio plays, in order. All written for this site: the notes are in
+// archive/music/compose.mjs. bpm is the speed the cat nods at.
 export const songs = [
-  { title: 'Busted Jazz', file: '/music/busted-jazz.mp3' },
-  { title: 'Morning Coffee', file: '/music/morning-coffee.mp3' },
-  { title: 'Autumn', file: '/music/autumn.mp3' },
-  { title: 'Vintage', file: '/music/vintage.mp3' },
-  { title: 'A Little Shade', file: '/music/a-little-shade.mp3' },
+  { title: 'Save Point', file: '/music/save-point.aac', bpm: 100 },
+  { title: 'Plaza Day', file: '/music/plaza-day.aac', bpm: 112 },
+  { title: 'Brave Little Frog', file: '/music/brave-little-frog.aac', bpm: 152 },
+  { title: 'Harbour Strut', file: '/music/harbour-strut.aac', bpm: 104 },
+  { title: 'Sunday Errands', file: '/music/sunday-errands.aac', bpm: 120 },
 ]
