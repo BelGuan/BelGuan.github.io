@@ -3,6 +3,7 @@
 // Everything is placed by its pixel in the 2652 x 2736 room photo, plus a depth.
 import * as THREE from 'three'
 
+export { finish, grain, lam }
 export const W = 2652, H = 2736
 const D = 45 // from the eye to the wall
 const EYE = { x: W / 200, y: (H - 1450) / 100 }

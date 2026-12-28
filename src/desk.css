@@ -179,6 +179,8 @@
 }
 .zooming .twinkle { visibility: hidden; }
 @media (max-aspect-ratio: 3/4) { .room { --note: 2.45cqw; } .twinkle { width: 4cqw; right: -1cqw; top: -1cqw; } }
+/* On the top edge of its own book, in front of the book beside it */
+.link-book .twinkle { right: 50%; top: 0; translate: 50% -45%; z-index: 1; }
 @media (prefers-reduced-motion: reduce) { .twinkle { animation: none; opacity: 0.9; scale: 0.7; } }
 
 
@@ -197,25 +199,28 @@
 }
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-/* A link book, taken off the shelf: closed, then flipped open in a few held poses */
+/* A link book, taken off the shelf: a strip of 8 drawn poses, shown one by one */
 .link-book.taken .photo { visibility: hidden; }
 .reading { position: absolute; inset: 0; background: #1a0d2266; animation: dim 0.3s; }
 @keyframes dim { from { opacity: 0; } }
 .open-book {
-  --w: clamp(132px, 15vw, 190px); --h: calc(var(--w) * 1.36);
-  position: absolute; width: var(--w); height: var(--h); perspective: 900px;
-  left: clamp(var(--w) + 16px, var(--x), 100vw - var(--w) - 16px);
-  top: clamp(16px, var(--y) - var(--h) / 2, 100dvh - var(--h) - 16px);
-  color: #4a3a30; font: 23px/1.05 var(--pixel);
-  animation: take 0.35s steps(5) backwards;
+  --w: min(560px, 100vw - 12px, (100dvh - 12px) * 280 / 256); --h: calc(var(--w) * 256 / 280);
+  position: absolute; width: var(--w); height: var(--h);
+  left: clamp(6px, var(--x) - var(--w) / 2, 100vw - var(--w) - 6px);
+  top: clamp(6px, var(--y) - var(--h) / 2, 100dvh - var(--h) - 6px);
+  background: 100% 0 / 800% 100% no-repeat; image-rendering: pixelated;
+  filter: drop-shadow(6px 8px 0 #1a0d2266);
+  animation: take 0.3s steps(5) backwards, flip 0.5s 0.35s steps(7) backwards;
 }
-@keyframes take { from { scale: 0.3; translate: -50% 0; } }
-.leaf, .open-book .front { position: absolute; inset: 0; border: 7px solid var(--cover); }
-.leaf { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 12px; text-align: center; background: repeating-linear-gradient(#0000 0 21px, #c9a97833 21px 23px), #f3e2bd; }
-.leaf.right { border-left: 0; box-shadow: inset 12px 0 14px -8px #7a573866, 5px 7px 0 #1a0d2255; }
-.leaf.left { border-right: 0; font-size: 34px; box-shadow: inset -12px 0 14px -8px #7a573866; transform: rotateY(180deg); }
-.leaf a { color: #a03c33; font-size: 19px; overflow-wrap: anywhere; }
-.flap { position: absolute; inset: 0; transform-origin: 0 50%; transform-style: preserve-3d; transform: rotateY(-180deg); animation: flip 0.5s 0.35s steps(7) backwards; }
-@keyframes flip { from { transform: rotateY(0deg); } }
-.flap > * { backface-visibility: hidden; }
-.open-book .front { display: grid; place-items: center; background: var(--cover); color: #ffedc4; font-size: 34px; box-shadow: inset 0 0 0 3px #f0cf8a; }
+@keyframes take { from { scale: 0.2; } }
+@keyframes flip { from { background-position: 0 0; } to { background-position: 100% 0; } }
+.open-book:focus { outline: none; }
+/* The address is the link. It works once the book is open. */
+.open-book a { position: absolute; left: 51%; right: 7%; top: 53%; height: 24%; }
+.open-book :is(a, button) { animation: appear 0.9s; }
+@keyframes appear { from, to { visibility: hidden; } }
+.open-book a:is(:hover, :focus-visible) { background: #a5302a1c; }
+.open-book a:focus-visible { outline: 2px dashed #a5302a88; }
+/* Over the sticky note in the drawing, with a little room around it */
+.open-book button { position: absolute; left: 74%; right: 5%; top: 13%; height: 14%; }
+.open-book button:focus-visible { outline: 2px dashed var(--cream); }

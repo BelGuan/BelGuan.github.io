@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ClockHands, timeText, useNow } from './Clock.jsx'
 import { computerScreen, me, wallpaper, songs } from './content.js'
 import { drawDithered } from './dither.js'
-import LinkBook, { BOOKS } from './LinkBook.jsx'
+import LinkBook, { BOOKS, loadBooks } from './LinkBook.jsx'
 import { RadioDisplay } from './NowPlaying.jsx'
 import { muteRadio, toggleRadio, useRadio } from './radio.js'
 import photoScene from './scene.json'
@@ -96,8 +96,9 @@ const Still = ({ name }) => (
 )
 
 // Twinkles now and then on anything you can click, until you have clicked it.
+// The link books always do.
 // The things take turns, so the room never flickers all at once.
-const TURNS = ['radio', 'lamp', 'cat', 'frog', 'computer', 'bunny', 'book-linkedin', 'book-github', 'book-email']
+const TURNS = ['book-github', 'book-linkedin', 'book-email', 'radio', 'lamp', 'computer']
 const Twinkle = ({ name }) => (
   <svg className="twinkle" viewBox="0 0 9 9" shapeRendering="crispEdges" aria-hidden="true" style={{ animationDelay: `${1 + TURNS.indexOf(name) * 0.9}s` }}>
     <path fill="#ffd36b" d="M4 0h1v3h1v1h3v1H6v1H5v3H4V6H3V5H0V4h3V3h1z" />
@@ -144,22 +145,19 @@ function AlarmClock() {
   )
 }
 
-// Little characters who only live in the low poly room
-const FRIENDS = { bunny: 'Bunny in a scarf', frog: 'Frog in a mushroom hat', cat: 'Cat listening to headphones' }
-
 export default function Desk({ onEnter }) {
   const [zoom, setZoom] = useState(null)
   const [lampOn, setLampOn] = useState(true)
   const [quiet, setQuiet] = useState(isMuted)
   const [touched, setTouched] = useState(false) // has clicked something in the room
   const [book, setBook] = useState(null) // the one taken off the shelf
-  const [read, setRead] = useState([])
   const radio = useRadio()
   const viewRef = useRef(null)
   const deskRef = useRef(null)
   const computerRef = useRef(null)
 
   useEffect(loadSounds, [])
+  useEffect(() => void (LOW_POLY && loadBooks()), [])
   useZoom(viewRef)
 
   function changeSound(off) {
@@ -170,7 +168,6 @@ export default function Desk({ onEnter }) {
 
   function openBook(e, name) {
     if (e.ctrlKey || e.metaKey || e.shiftKey) return
-    setRead([...read, name])
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return // just a link
     e.preventDefault()
     const r = e.currentTarget.getBoundingClientRect()
@@ -200,19 +197,21 @@ export default function Desk({ onEnter }) {
         {LOW_POLY && <Still name="camera-folding" />}
         {LOW_POLY && <Still name="camera-polaroid" />}
         {LOW_POLY && <Still name="camera-box" />}
+        {LOW_POLY && <Still name="bunny" />}
+        {LOW_POLY && <Still name="frog" />}
+        {LOW_POLY && <Still name="cat" />}
         {LOW_POLY && <h1 className="unseen">{me.name}</h1>}
         {LOW_POLY && Object.entries(BOOKS).map(([name, { title, href }]) => (
           <a key={name} className={`thing link-book at-book-${name} ${book?.name === name ? 'taken' : ''}`} style={place(`book-${name}`)} href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" aria-label={title} draggable="false" onClick={(e) => openBook(e, name)}>
             <span className="photo">
               <Photo name={`book-${name}`} />
-              {!read.includes(name) && <Twinkle name={`book-${name}`} />}
+              <Twinkle name={`book-${name}`} />
             </span>
           </a>
         ))}
         <AlarmClock />
         <Still name="plant" />
         <Still name="brushes" />
-        {LOW_POLY && Object.entries(FRIENDS).map(([name, label]) => <Toy key={name} name={name} label={label} />)}
         <button ref={computerRef} className="thing at-computer" style={place('computer')} onClick={() => enter()} aria-label="Open the computer: about me, experience, projects, sketchbook and résumé">
           <TinyScreen />
           <span className="photo">
