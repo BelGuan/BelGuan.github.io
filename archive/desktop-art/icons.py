@@ -31,24 +31,10 @@ def folder(d, body='#ffd257', lit='#fff0ab', dark='#c08f2c'):
     d.rectangle((2, 11, 28, 27), body, K); d.line((3, 12, 27, 12), lit); d.line((3, 12, 3, 26), lit); d.line((4, 26, 27, 26), dark)
     d.line((3, 28, 29, 28), D); d.line((29, 11, 29, 28), D)
 
-def sketch(d):                      # sketchbook and pencil, with a tulip on the cover
-    d.rectangle((5, 4, 25, 29), D); d.rectangle((4, 3, 24, 28), '#f6ead2', K)
-    d.rectangle((5, 4, 7, 27), '#c8463c'); d.line((8, 4, 8, 27), K)
-    d.polygon([(12, 9), (14, 11), (16, 8), (18, 11), (20, 9), (20, 15), (18, 17), (14, 17), (12, 15)], '#e5607a', K)
-    d.line((16, 18, 16, 24), '#3c8a35'); d.line((14, 21, 15, 23), '#3c8a35'); d.line((18, 20, 17, 22), '#3c8a35')
-    d.polygon([(27, 8), (30, 11), (21, 26), (17, 29), (18, 24)], '#ffb23e', K)
-    d.line((19, 25, 18, 28), W); d.point((17, 29), K); d.polygon([(27, 8), (30, 11), (28, 13), (25, 11)], '#e59a9c', K)
-
 def resume(d):
     page(d)
     d.rectangle((9, 6, 14, 12), '#8fc0ee', K); d.rectangle((11, 8, 12, 9), '#7a4a30'); d.rectangle((10, 10, 13, 11), '#c8463c')
     for y, e in ((10, 22), (15, 23), (18, 21), (21, 23), (24, 18)): d.line((17 if y == 10 else 9, y, e, y), '#3b5fa8')
-
-def prompt(d):
-    d.rectangle((2, 5, 30, 28), D); d.rectangle((1, 4, 29, 27), G, K)
-    d.rectangle((2, 5, 28, 8), '#1c4f9c'); d.rectangle((25, 6, 27, 7), G)
-    d.rectangle((3, 10, 27, 25), K)
-    d.line([(6, 13), (9, 16), (6, 19)], W, 1); d.line([(7, 13), (10, 16), (7, 19)], W, 1); d.line((13, 20, 18, 20), W); d.line((13, 19, 18, 19), W)
 
 def book(c, lit, dark):
     def f(d):
@@ -93,7 +79,7 @@ def off(d):
     d.rectangle((10, 25, 20, 27), G, K); d.rectangle((6, 27, 24, 29), G, K)
     d.ellipse((10, 8, 20, 18), '#ffe08a'); d.ellipse((13, 7, 22, 16), '#1c3f86')
 
-icons = {n: icon(n, f) for n, f in dict(about_me=about, experience=experience, projects=folder, sketchbook=sketch, resume=resume, prompt=prompt, github=github, linkedin=linkedin, email=email, credits=credits, start=shroom, leave=off).items()}
+icons = {n: icon(n, f) for n, f in dict(about_me=about, experience=experience, projects=folder, resume=resume, github=github, linkedin=linkedin, email=email, credits=credits, start=shroom, leave=off).items()}
 
 im = Image.open(src).convert('RGB')
 d = ImageDraw.Draw(im)

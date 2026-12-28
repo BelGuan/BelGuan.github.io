@@ -22,7 +22,7 @@ export default function Window({ name, title, slot, z, active, small, onClose, o
   // Keyboard and screen reader users land in the window that comes to the front.
   useEffect(() => {
     const box = ref.current
-    if (active && !box.contains(document.activeElement)) (box.querySelector('input') ?? box).focus({ preventScroll: true })
+    if (active && !box.contains(document.activeElement)) box.focus({ preventScroll: true })
   }, [active])
 
   function startDrag(e) {

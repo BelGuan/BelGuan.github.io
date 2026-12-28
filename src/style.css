@@ -108,10 +108,8 @@ mark { background: var(--butter); color: var(--ink); padding: 1px 6px; }
 .slot-0 { --x: 0.1; --y: 22px; }
 .slot-1 { --x: 0.45; --y: 14px; }
 .slot-2 { --x: 0.8; --y: 26px; --w: 700px; }
-.slot-3 { --x: 0.3; --y: 46px; }
-.slot-4 { --x: 0.6; --y: 14px; --w: 720px; height: calc(100% - 28px); }
-.slot-5 { --x: 0.7; --y: 70px; height: 360px; }
-.slot-6 { --x: 0.5; --y: 34px; }
+.slot-3 { --x: 0.6; --y: 14px; --w: 720px; height: calc(100% - 28px); }
+.slot-4 { --x: 0.5; --y: 34px; }
 .window.full { inset: 0; width: 100%; height: 100%; max-height: none; }
 .window > header { display: flex; align-items: center; gap: 7px; flex: none; height: 32px; padding: 0 4px 0 7px; background: linear-gradient(90deg, #77726d, #b3ada5); color: #e9e5de; cursor: grab; touch-action: none; user-select: none; }
 .window.active > header { background: linear-gradient(90deg, var(--navy), #5e9be0); color: #fff; }
@@ -153,7 +151,7 @@ mark { background: var(--butter); color: var(--ink); padding: 1px 6px; }
 .start-menu ul { width: 218px; overflow: auto; }
 .start-menu :is(button, a) { width: 100%; min-height: 44px; padding: 3px 12px; display: flex; align-items: center; gap: 12px; text-align: left; text-decoration: none; font-size: 21px; }
 .start-menu :is(button, a):is(:hover, :focus-visible) { background: var(--navy); color: #fff; outline: 0; }
-.start-menu li:is(:nth-child(7), :nth-child(10), :nth-child(11)) { border-top: 1px solid var(--shade); box-shadow: inset 0 1px var(--lit); margin-top: 3px; padding-top: 4px; }
+.start-menu li:is(:nth-child(5), :nth-child(8), :nth-child(9)) { border-top: 1px solid var(--shade); box-shadow: inset 0 1px var(--lit); margin-top: 3px; padding-top: 4px; }
 
 .note { padding: 22px 26px 26px; display: grid; gap: 14px; max-width: 62ch; }
 
@@ -180,14 +178,6 @@ mark { background: var(--butter); color: var(--ink); padding: 1px 6px; }
 .quiet { color: #5a5660; font-size: 16px; }
 .window-body a { color: #1a44b8; }
 
-/* sketchbook */
-.sketches { padding: 20px; columns: 2; column-gap: 18px; }
-.sketches figure { margin: 0 0 18px; break-inside: avoid; }
-.sketches img { display: block; }
-.empty { padding: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.empty span { aspect-ratio: 4 / 2.6; border: 1px dashed var(--shade); }
-.empty p { grid-column: 1 / -1; }
-
 /* resume */
 .resume { height: 100%; display: flex; flex-direction: column; background: var(--face); }
 .resume iframe { flex: 1; width: 100%; min-height: 0; border: 0; }
@@ -196,15 +186,6 @@ mark { background: var(--butter); color: var(--ink); padding: 1px 6px; }
 /* credits */
 .credits ul { display: grid; gap: 14px; }
 .credits li { display: grid; }
-
-/* Command line */
-.window-prompt .window-body { background: #0c0a10; }
-.prompt { min-height: 100%; padding: 12px 16px 14px; color: #e4e0d8; font: 16px/1.5 var(--mono); }
-.prompt p { margin-bottom: 10px; color: #a9a3b4; }
-.log { white-space: pre-wrap; overflow-wrap: anywhere; }
-.prompt label { display: flex; align-items: center; gap: 10px; }
-.prompt span { color: #8fd05a; }
-.prompt input { flex: 1; height: 30px; font: inherit; color: inherit; background: none; border: 0; outline: 0; caret-color: #8fd05a; }
 
 /* Smaller windows may cover the links on the right */
 @media (max-width: 1000px) {
@@ -217,9 +198,11 @@ mark { background: var(--butter); color: var(--ink); padding: 1px 6px; }
   .screen { border-radius: 12px; box-shadow: 0 0 0 3px var(--ink); }
   .chin { height: 36px; font-size: 19px; padding-top: 2px; }
   .icons { display: block; padding: 14px 6px; overflow: auto; }
-  .icons ul { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .icons ul { display: grid; grid-template-columns: repeat(4, 1fr); }
   .icons ul + ul { margin-top: 4px; }
   .icons :is(button, a) { width: 100%; }
+  .icons .icon { width: 56px; height: 56px; }
+  .icons span { font-size: 18px; padding: 1px 3px 2px; }
   .window { inset: 0 !important; width: 100%; height: auto; max-height: none; box-shadow: var(--raised); }
   .window > header { cursor: default; height: 42px; }
   .signs button { width: 40px; height: 36px; }

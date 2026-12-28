@@ -1,6 +1,5 @@
 import Icon from './Icon.jsx'
-import Prompt from './Prompt.jsx'
-import { about, credits, education, me, projects, roles, sketches } from './content.js'
+import { about, credits, education, me, projects, roles } from './content.js'
 
 const Text = ({ children }) =>
   children.startsWith('TODO') ? <mark>{children}</mark> : children
@@ -99,34 +98,6 @@ function Projects({ selected, onSelect }) {
   )
 }
 
-function Sketchbook() {
-  if (!sketches.length)
-    return (
-      <div className="empty">
-        {[0, 1, 2, 3].map((n) => (
-          <span key={n} />
-        ))}
-        <p>
-          <mark>TODO: 4 to 8 drawings, each with a title and year</mark>
-        </p>
-      </div>
-    )
-  return (
-    <div className="sketches">
-      {sketches.map((s) => (
-        <figure key={s.src}>
-          <a href={s.src} target="_blank" rel="noreferrer">
-            <img src={s.src} alt={s.title} loading="lazy" />
-          </a>
-          <figcaption>
-            {s.title}, {s.year}
-          </figcaption>
-        </figure>
-      ))}
-    </div>
-  )
-}
-
 // The PDF opens in here, so reading it never takes anyone off the site.
 function Resume() {
   return (
@@ -158,7 +129,7 @@ function Credits() {
   )
 }
 
-// Opened by the credits command or the link on the desk; it has no icon.
+// Opened from the Start menu or the link in the room; it has no icon.
 export const hidden = {
   credits: { title: 'credits.txt', View: Credits },
 }
@@ -167,9 +138,7 @@ export const folders = {
   about_me: { title: 'about_me.txt', View: About },
   experience: { title: 'experience.py', View: Experience },
   projects: { title: 'projects', View: Projects },
-  sketchbook: { title: 'sketchbook', View: Sketchbook },
   resume: { title: 'resume.pdf', View: Resume },
-  prompt: { title: 'command line', View: Prompt },
 }
 
-export const label = (name) => ({ resume: 'resume.pdf', prompt: 'command line' }[name] ?? name)
+export const label = (name) => (name === 'resume' ? 'resume.pdf' : name)

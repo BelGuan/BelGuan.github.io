@@ -74,7 +74,7 @@ function TinyScreen() {
     <span className="tiny-screen" style={percent(scene.parts?.glass ?? computerScreen)}>
       <canvas ref={ref} />
       <span className="tiny-files" aria-hidden="true">
-        {[0, 1, 2, 3, 4].map((n) => (
+        {[0, 1, 2, 3].map((n) => (
           <svg key={n} viewBox="0 0 12 10" shapeRendering="crispEdges">
             <path fill="#2a2440" d="M0 0h6v1h6v9H0z" />
             <path fill="#fffaf1" d="M1 1h4v1h6v7H1z" />
@@ -212,7 +212,7 @@ export default function Desk({ onEnter }) {
         <AlarmClock />
         <Still name="plant" />
         <Still name="brushes" />
-        <button ref={computerRef} className="thing at-computer" style={place('computer')} onClick={() => enter()} aria-label="Open the computer: about me, experience, projects, sketchbook and résumé">
+        <button ref={computerRef} className="thing at-computer" style={place('computer')} onClick={() => enter()} aria-label="Open the computer: about me, experience, projects and résumé">
           <TinyScreen />
           <span className="photo">
             <Photo name="computer" />

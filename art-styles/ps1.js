@@ -985,8 +985,8 @@ export async function buildPs1() {
   const g = parts.computer.children[0].userData.pic.getContext('2d')
   const r = 80 / art.height
   g.drawImage(art, (116 - art.width * r) * 0.7, 0, art.width * r, 80)
-  const files = ['about_me', 'experience', 'projects', 'sketchbook', 'resume', 'github', 'linkedin', 'email']
-  for (const [i, name] of files.entries()) g.drawImage(await load(`/desktop/${name}.png`), i < 5 ? 5 : 99, 4 + (i < 5 ? i : i - 5) * 13, 12, 12)
+  const files = ['about_me', 'experience', 'projects', 'resume', 'github', 'linkedin', 'email']
+  for (const [i, name] of files.entries()) g.drawImage(await load(`/desktop/${name}.png`), i < 4 ? 5 : 99, 4 + (i < 4 ? i : i - 4) * 13, 12, 12)
   const bar = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h) }
   bar(0, 71, 116, 9, '#cdc8c0'), bar(0, 71, 116, 1, '#ffffff')
   bar(2, 73, 22, 6, '#1b1722'), bar(2, 73, 21, 5, '#ffffff'), bar(3, 74, 20, 4, '#dcd7cf')

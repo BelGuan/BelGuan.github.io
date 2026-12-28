@@ -8,7 +8,7 @@ const PIXEL_SIZES = [12, 7, 4, 2]
 const STEP_MS = 330
 const FADE_MS = 500
 
-export default function Wallpaper({ replay }) {
+export default function Wallpaper() {
   const imgRef = useRef(null)
   const canvasRef = useRef(null)
   const [loaded, setLoaded] = useState(false)
@@ -40,7 +40,7 @@ export default function Wallpaper({ replay }) {
       removeEventListener('pointerdown', finish)
       removeEventListener('keydown', finish)
     }
-  }, [loaded, replay])
+  }, [loaded])
 
   return (
     <div className={`wallpaper ${phase}`} aria-hidden="true">

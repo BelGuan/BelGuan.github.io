@@ -13,7 +13,6 @@ function Computer({ start, onLeave }) {
   const [tasks, setTasks] = useState(start ? [start] : []) // open windows, in the order they were opened
   const [stack, setStack] = useState(tasks) // the ones on show, back to front
   const [project, setProject] = useState(null)
-  const [replay, setReplay] = useState(0)
   const active = stack.at(-1)
 
   const show = (name) => {
@@ -36,24 +35,10 @@ function Computer({ start, onLeave }) {
     return () => removeEventListener('keydown', onKey)
   }, [active])
 
-  const tools = {
-    selected: project,
-    onSelect: setProject,
-    onOpen: show,
-    onProject: (file) => {
-      setProject(file)
-      show('projects')
-    },
-    onRedraw: () => {
-      setStack([])
-      setReplay((n) => n + 1)
-    },
-  }
-
   return (
     <div className="monitor">
       <div className="screen">
-        <Wallpaper replay={replay} />
+        <Wallpaper />
         <h1 className="unseen">{me.name}</h1>
 
         <main className="desktop">
@@ -94,7 +79,7 @@ function Computer({ start, onLeave }) {
                 onMinimise={() => minimise(name)}
                 onClose={() => close(name)}
               >
-                <View {...tools} />
+                <View selected={project} onSelect={setProject} />
               </Window>
             ) : null,
           )}

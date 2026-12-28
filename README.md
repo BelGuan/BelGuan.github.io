@@ -4,8 +4,7 @@ My personal site: a cosy low poly room, late at night. The old computer on the
 desk starts up into a little 90s desktop with my projects, experience and
 résumé. The radio plays, the lamp switches off, and three of the books are links.
 
-Still a work in progress. The sketchbook is empty and some projects need
-pictures.
+Still a work in progress. Some projects still need pictures.
 
 ## Run it
 

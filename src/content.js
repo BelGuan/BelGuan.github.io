@@ -510,9 +510,6 @@ export const projects = [
   },
 ]
 
-// Add drawings like: { src: '/drawings/fox.jpg', title: 'Fox', year: 2025 }
-export const sketches = []
-
 // What the radio plays, in order. All written for this site: the notes are in
 // archive/music/compose.mjs. bpm is the speed the cat nods at.
 export const songs = [
