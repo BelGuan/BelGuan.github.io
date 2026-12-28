@@ -1,4 +1,15 @@
 node_modules
 dist
 .DS_Store
+
+# Has my phone number on it. Put your copy at public/resume.pdf
 public/resume.pdf
+
+# Old versions live in the git history. Keep only the tools that make things.
+archive/*
+!archive/music
+!archive/desktop-art
+!archive/photo-work
+archive/music/old-songs
+archive/photo-work/**/*.jpg
+archive/photo-work/**/*.webp
