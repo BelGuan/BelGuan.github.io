@@ -1,5 +1,5 @@
 import Icon from './Icon.jsx'
-import { about, credits, education, me, projects, roles } from './content.js'
+import { about, credits, education, funFacts, me, projects, roles } from './content.js'
 
 const Text = ({ children }) =>
   children.startsWith('TODO') ? <mark>{children}</mark> : children
@@ -12,6 +12,12 @@ function About() {
           <Text>{p}</Text>
         </p>
       ))}
+      <h3>Fun facts</h3>
+      <ul>
+        {funFacts.map((f) => (
+          <li key={f}>{f}</li>
+        ))}
+      </ul>
       <p>
         Say hi: <a href={`mailto:${me.email}`}>{me.email}</a>
       </p>
