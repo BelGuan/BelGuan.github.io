@@ -3,7 +3,7 @@ import { songs } from './content.js'
 import { isMuted } from './sound.js'
 
 // The cassette radio. One player for the whole site, so the music carries on
-// when you go into the computer. Songs only download once it is switched on.
+// when you go into the computer. It starts by itself; see startMusic.
 const VOLUME = 0.5
 const FADE_MS = 900
 
@@ -44,7 +44,32 @@ function start(song) {
   )
 }
 
+// Remembered, so the music never comes back on for someone who turned it off.
+function remember(on) {
+  try {
+    localStorage.setItem('radio', on ? 'on' : 'off')
+  } catch {}
+}
+function turnedOff() {
+  try {
+    return localStorage.getItem('radio') === 'off'
+  } catch {}
+}
+
+// Plays the first song as soon as the site opens. Most browsers refuse until the
+// visitor has clicked something, so then it starts on the first click instead.
+export function startMusic() {
+  if (isMuted() || turnedOff()) return
+  audio.src = songs[0].file
+  audio.volume = 0
+  audio.play().then(
+    () => start(0),
+    () => addEventListener('click', () => state.on || start(0), { once: true }),
+  )
+}
+
 export function toggleRadio() {
+  remember(!state.on)
   if (!state.on) return start(state.song)
   update({ on: false })
   fadeTo(0, () => audio.pause())

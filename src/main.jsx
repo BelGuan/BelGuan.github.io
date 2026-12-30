@@ -6,5 +6,7 @@ import '@fontsource/jetbrains-mono/400.css'
 import './style.css'
 import './desk.css'
 import App from './App.jsx'
+import { startMusic } from './radio.js'
 
 createRoot(document.getElementById('root')).render(<App />)
+startMusic()

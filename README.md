@@ -14,8 +14,7 @@ npm run dev
 ```
 
 Then open http://localhost:5180. The first version of the room, made from
-photos, is at `/?style=photo`. The résumé isn't in this repository, so that
-window stays empty until there is a `public/resume.pdf`.
+photos, is at `/?style=photo`.
 
 ## Where things are
 

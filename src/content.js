@@ -535,8 +535,8 @@ export const projects = [
 // What the radio plays, in order. All written for this site: the notes are in
 // archive/music/compose.mjs. bpm is the speed the cat nods at.
 export const songs = [
-  { title: 'Save Point', file: '/music/save-point.aac', bpm: 100 },
   { title: 'Plaza Day', file: '/music/plaza-day.aac', bpm: 112 },
+  { title: 'Save Point', file: '/music/save-point.aac', bpm: 100 },
   { title: 'Brave Little Frog', file: '/music/brave-little-frog.aac', bpm: 152 },
   { title: 'Harbour Strut', file: '/music/harbour-strut.aac', bpm: 104 },
   { title: 'Sunday Errands', file: '/music/sunday-errands.aac', bpm: 120 },
