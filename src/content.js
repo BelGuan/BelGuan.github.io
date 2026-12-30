@@ -437,7 +437,7 @@ export const credits = [
 export const about = [
   "Hi, I'm Belinda. I study Information Technology at McGill, with a minor in Computer Science.",
   "I've always been a creative person, whether that means making art, planning events for McGill Ventures and Model UN, or building projects. The only difference between then and now is that I used to argue with myself about my ideas, and now I argue with Claude.",
-  'Lately I build things for people whom software tends to forget: a way for patients who can only move their eyes to run their own room, and a fix to the screen reader NVDA. I also lead growth at Bright Labz, which teaches kids robotics.',
+  'Lately I build things for people whom software tends to forget: a way for patients who can only move their eyes to run their own room, and a fix to the screen reader NVDA. I also lead growth and build software at Bright Labz, which teaches kids robotics.',
 ]
 
 export const funFacts = [
@@ -455,22 +455,22 @@ export const education = {
 
 export const roles = [
   {
-    title: 'Co-Director of Events & Analyst',
+    title: 'Co-Director of Events, Analyst & AI Developer',
     company: 'McGill Ventures',
     when: 'Aug 2026 - now',
-    did: 'Led a team of six planning 10+ venture events for 150+ attendees',
+    did: 'Led a team of six planning 10+ venture events for 150+ attendees, and built an AI associate that helps run them',
   },
   {
-    title: 'Head of Growth',
+    title: 'Head of Growth & Software Developer',
     company: 'Bright Labz',
     when: 'Sep 2026 - now',
-    did: 'Grow a robotics education venture that reaches 250+ children',
+    did: 'Grow a robotics program that has reached 300+ kids, and work on the app used in every class',
   },
   {
-    title: 'Secretary General',
-    company: 'Marianopolis Model UN',
-    when: 'Sep 2024 - Jun 2026',
-    did: 'Ran a 300+ delegate conference with 15 executives and 50 staffers',
+    title: 'Administrative Assistant',
+    company: 'Montmorency Ford Lincoln',
+    when: 'Jul 2023 - now',
+    did: 'Created the front-desk log and triage system for 300+ employees and 10,000+ clients, cutting touchpoint time between departments by 20%',
   },
 ]
 
@@ -484,6 +484,15 @@ export const projects = [
     text: "Lets patients who can only move their eyes control their room and talk to nurses, using an ordinary webcam. I led integration for our team of three; a Claude agent learns each patient's routines and asks first.",
     tools: 'Python, FastAPI, MediaPipe, OpenCV, Claude API',
     links: [{ label: 'Code on GitHub', url: 'https://github.com/leahe05/MinimEyes' }],
+  },
+  {
+    file: 'bright_labz',
+    title: 'Bright Labz Studio',
+    when: 'Bright Labz, in use now',
+    image: null,
+    text: "The learning platform behind Bright Labz's robotics classes, used in every class by 150+ students and parents. It has an iPad app for the lessons, a parent app that shows each child's progress, and a portal for instructors. I work on it with the team.",
+    tools: 'Next.js, TypeScript, Firebase, SwiftUI',
+    links: [{ label: 'Bright Labz website', url: 'https://brightlabz.com' }],
   },
   {
     file: 'nvda',

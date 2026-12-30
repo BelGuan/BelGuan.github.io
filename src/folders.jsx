@@ -50,9 +50,6 @@ function Experience() {
   return (
     <div className="code">
       <Line>
-        <s># the résumé has the full version</s>
-      </Line>
-      <Line>
         <em>from</em> belinda <em>import</em> Role, Degree
       </Line>
       <Line />
