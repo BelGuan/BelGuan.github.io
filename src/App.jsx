@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { me } from './content.js'
 import Desk from './Desk.jsx'
-import { folders, hidden, label } from './folders.jsx'
+import { folders, hidden } from './folders.jsx'
 import Icon from './Icon.jsx'
 import NowPlaying from './NowPlaying.jsx'
 import { scootChair } from './sound.js'
@@ -48,7 +48,7 @@ function Computer({ start, onLeave }) {
                 <li key={name}>
                   <button onClick={() => show(name)}>
                     <Icon name={name} size={64} />
-                    <span>{label(name)}</span>
+                    <span>{name}</span>
                   </button>
                 </li>
               ))}

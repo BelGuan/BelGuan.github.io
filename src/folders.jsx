@@ -101,16 +101,6 @@ function Projects({ selected, onSelect }) {
   )
 }
 
-// The PDF opens in here, so reading it never takes anyone off the site.
-function Resume() {
-  return (
-    <div className="resume">
-      <iframe src={`${me.resume}#navpanes=0&view=FitH`} title="Résumé" />
-      <a href={me.resume} download>Download the PDF</a>
-    </div>
-  )
-}
-
 function Credits() {
   return (
     <div className="note credits">
@@ -141,7 +131,4 @@ export const folders = {
   about_me: { title: 'about_me.txt', View: About },
   experience: { title: 'experience.py', View: Experience },
   projects: { title: 'projects', View: Projects },
-  resume: { title: 'resume.pdf', View: Resume },
 }
-
-export const label = (name) => (name === 'resume' ? 'resume.pdf' : name)

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { me } from './content.js'
-import { folders, label } from './folders.jsx'
+import { folders } from './folders.jsx'
 import Icon from './Icon.jsx'
 
 function Clock() {
@@ -62,7 +62,7 @@ export default function Taskbar({ tasks, active, onOpen, onTask, onLeave }) {
             <p aria-hidden="true">belinda guan</p>
             <ul>
               {Object.keys(folders).map((name) => (
-                <li key={name}><button onClick={() => open(name)}><Icon name={name} />{label(name)}</button></li>
+                <li key={name}><button onClick={() => open(name)}><Icon name={name} />{name}</button></li>
               ))}
               {LINKS.map((l) => (
                 <li key={l.icon}><a {...away(l.href)} onClick={() => setMenu(false)}><Icon name={l.icon} />{l.label}</a></li>
@@ -77,7 +77,7 @@ export default function Taskbar({ tasks, active, onOpen, onTask, onLeave }) {
         {tasks.map((name) => (
           <li key={name}>
             <button aria-pressed={name === active} onClick={() => onTask(name)}>
-              <Icon name={name} size={16} /> <span>{label(name)}</span>
+              <Icon name={name} size={16} /> <span>{name}</span>
             </button>
           </li>
         ))}

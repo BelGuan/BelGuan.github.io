@@ -6,7 +6,6 @@ export const me = {
   github: 'https://github.com/BelGuan',
   linkedin: 'https://linkedin.com/in/belinda-song-guan',
   email: 'guanbelinda1115@gmail.com',
-  resume: '/resume.pdf',
 }
 
 // To use your own drawing: put it in public/, then change this path.
@@ -73,7 +72,7 @@ export const credits = [
     changes: "cut out, relabelled, recoloured, tilted",
   },
   {
-    what: "Résumé page",
+    what: "Old paper page",
     title: "Old Book Cover",
     by: "Calsidyrose",
     source: "https://www.flickr.com/photos/17557997@N02/4251912851",

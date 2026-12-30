@@ -124,8 +124,8 @@ mark { background: var(--butter); color: var(--ink); padding: 1px 6px; }
 .window-body:focus-visible { outline: 1px dotted var(--dark); outline-offset: -4px; }
 
 /* Raised buttons sink when pressed */
-.start-button, .tasks button, .resume a { background: var(--face); box-shadow: var(--raised); }
-.signs button:active, .start-button:active, .start-button[aria-expanded='true'], .tasks button[aria-pressed='true'], .resume a:active { box-shadow: var(--pressed); }
+.start-button, .tasks button { background: var(--face); box-shadow: var(--raised); }
+.signs button:active, .start-button:active, .start-button[aria-expanded='true'], .tasks button[aria-pressed='true'] { box-shadow: var(--pressed); }
 
 /* Chunky scrollbars */
 .window-body::-webkit-scrollbar { width: 18px; height: 18px; }
@@ -151,7 +151,7 @@ mark { background: var(--butter); color: var(--ink); padding: 1px 6px; }
 .start-menu ul { width: 218px; overflow: auto; }
 .start-menu :is(button, a) { width: 100%; min-height: 44px; padding: 3px 12px; display: flex; align-items: center; gap: 12px; text-align: left; text-decoration: none; font-size: 21px; }
 .start-menu :is(button, a):is(:hover, :focus-visible) { background: var(--navy); color: #fff; outline: 0; }
-.start-menu li:is(:nth-child(5), :nth-child(8), :nth-child(9)) { border-top: 1px solid var(--shade); box-shadow: inset 0 1px var(--lit); margin-top: 3px; padding-top: 4px; }
+.start-menu li:is(:nth-child(4), :nth-child(7), :nth-child(8)) { border-top: 1px solid var(--shade); box-shadow: inset 0 1px var(--lit); margin-top: 3px; padding-top: 4px; }
 
 .note { padding: 22px 26px 26px; display: grid; gap: 14px; max-width: 62ch; }
 .note h3 { font-size: 18px; margin-top: 4px; }
@@ -179,11 +179,6 @@ mark { background: var(--butter); color: var(--ink); padding: 1px 6px; }
 .no-image { display: grid; place-items: center; border-style: dashed; }
 .quiet { color: #5a5660; font-size: 16px; }
 .window-body a { color: #1a44b8; }
-
-/* resume */
-.resume { height: 100%; display: flex; flex-direction: column; background: var(--face); }
-.resume iframe { flex: 1; width: 100%; min-height: 0; border: 0; }
-.resume a { align-self: flex-end; margin: 6px; padding: 9px 16px; font: 20px/1 var(--pixel); color: var(--dark); text-decoration: none; }
 
 /* credits */
 .credits ul { display: grid; gap: 14px; }
