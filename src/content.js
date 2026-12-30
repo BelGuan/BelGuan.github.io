@@ -435,8 +435,9 @@ export const credits = [
 
 export const about = [
   "Hi, I'm Belinda. I study Information Technology at McGill, with a minor in Computer Science.",
-  "I've always been a creative person, whether that means making art, planning events for McGill Ventures and Model UN, or building projects. The only difference between then and now is that I used to argue with myself about my ideas, and now I argue with Claude.",
-  'Lately I build things for people whom software tends to forget: a way for patients who can only move their eyes to run their own room, and a fix to the screen reader NVDA. I also lead growth and build software at Bright Labz, which teaches kids robotics.',
+  "I've always been a creative person. I make art, plan events for McGill Ventures and Model UN, and build projects. I used to argue with myself about my ideas. Now I argue with Claude.",
+  'Things I\'ve made: an app that lets you control a room with your eyes, a commission board to help my art friends find clients, a chore chart my household actually uses, and two lines of code that got a screen reader to say "hammer and sickle".',
+  'I also do growth and build software at Bright Labz, which teaches kids robotics.',
 ]
 
 export const funFacts = [
