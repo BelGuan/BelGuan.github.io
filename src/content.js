@@ -464,7 +464,7 @@ export const roles = [
     title: 'Head of Growth & Software Developer',
     company: 'Bright Labz',
     when: 'Sep 2026 - now',
-    did: 'Grow a robotics program that has reached 300+ kids, and work on the app used in every class',
+    did: 'Grow a robotics program that has reached 300+ kids, and help build the app its 150+ users rely on in every class',
   },
   {
     title: 'Administrative Assistant',
@@ -488,9 +488,9 @@ export const projects = [
   {
     file: 'bright_labz',
     title: 'Bright Labz Studio',
-    when: 'Bright Labz, in use now',
+    when: 'In use now, 150+ users',
     image: null,
-    text: "The learning platform behind Bright Labz's robotics classes, used in every class by 150+ students and parents. It has an iPad app for the lessons, a parent app that shows each child's progress, and a portal for instructors. I work on it with the team.",
+    text: "The learning platform behind Bright Labz's robotics classes, used in every class by 150+ students and parents. It has an iPad app for the lessons, a parent app that shows each child's progress, and an instructor portal with an AI assistant that gives tips during class. I'm helping build it, with more on the way.",
     tools: 'Next.js, TypeScript, Firebase, SwiftUI',
     links: [{ label: 'Bright Labz website', url: 'https://brightlabz.com' }],
   },
