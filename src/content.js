@@ -442,8 +442,7 @@ export const about = [
 
 export const funFacts = [
   'I used to have a secret art account on X (Twitter) with thousands of followers, until it got hacked and I had to take it down T_T',
-  "In 6th grade, a piece of my art was displayed in a museum. They don't seem to want my art anymore T_T",
-  'I replay the same video games and rewatch or reread the same fandoms a million times instead of trying what my friends suggest.',
+  "In 6th grade, a piece of my art was displayed in a museum. They don't seem to want my art anymore.",
   'I speak English, French, Mandarin and enough Spanish to ask my drivers in Peru to put Bad Bunny on the aux.',
 ]
 
