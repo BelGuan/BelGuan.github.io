@@ -4,6 +4,8 @@ My personal site: a cosy low poly room, late at night. The old computer on the
 desk starts up into a little 90s desktop with my projects, experience and
 résumé. The radio plays, the lamp switches off, and three of the books are links.
 
+See it live: https://belguan.github.io
+
 Still a work in progress.
 
 ## Run it
