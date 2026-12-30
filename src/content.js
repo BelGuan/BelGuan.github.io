@@ -522,6 +522,15 @@ export const projects = [
     links: [{ label: 'Code on GitHub', url: 'https://github.com/BelGuan/chore-chart' }],
   },
   {
+    file: 'commission_board',
+    title: 'Commission Board',
+    when: 'In progress, not online yet',
+    image: '/commission-board.webp',
+    text: "A site to help my art friends find clients. You filter artists by style, price and turnaround, request a piece, and follow it until it's done. Artists review their clients too. The artists in the picture are made up.",
+    tools: 'React, FastAPI, SQLAlchemy, SQLite',
+    links: [{ label: 'Code on GitHub', url: 'https://github.com/BelGuan/commission-board' }],
+  },
+  {
     file: 'oss_scout',
     title: 'oss-scout',
     when: 'Personal tool',
