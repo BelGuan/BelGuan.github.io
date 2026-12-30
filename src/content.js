@@ -513,6 +513,15 @@ export const projects = [
     links: [{ label: 'Code on GitHub', url: 'https://github.com/BelGuan/events-associate-takehome' }],
   },
   {
+    file: 'chore_chart',
+    title: 'Chore Chart',
+    when: 'Live, with real users',
+    image: null,
+    text: 'My household uses this to get chores done: snap a photo as proof, an admin approves it, and the points buy rewards. I directed Claude Code step by step to build it and put it online. A household code and PINs keep it private.',
+    tools: 'React, FastAPI, PostgreSQL, Docker',
+    links: [{ label: 'Code on GitHub', url: 'https://github.com/BelGuan/chore-chart' }],
+  },
+  {
     file: 'oss_scout',
     title: 'oss-scout',
     when: 'Personal tool',
